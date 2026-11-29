@@ -3,10 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { BrainArtifactCanvas } from './components/BrainArtifactCanvas';
 import { HeroDrawer } from './components/HeroDrawer';
 import { HeroHeader } from './components/HeroHeader';
-import {
-  CHAPTER_MILESTONES,
-  DrawerSectionId,
-} from './data/chapterContent';
+import { DrawerSectionId } from './data/chapterContent';
 
 const AUTO_PULSE_INTERVAL_MS = 3500;
 const BOOT_FADE_MS = 1850;
@@ -155,7 +152,7 @@ export default function App() {
       {/* Subtle architectural focal guide ring for Zone 3 (Hero Visual) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[24%] sm:top-[35%] lg:top-[37%] -translate-x-1/2 -translate-y-1/2 z-0 w-[265px] h-[265px] sm:w-[440px] sm:h-[440px] lg:w-[500px] lg:h-[500px] rounded-full border border-dashed border-[#DCEAF4]"
+        className="pointer-events-none absolute left-1/2 top-[24%] sm:top-[35%] lg:top-[37%] -translate-x-1/2 -translate-y-1/2 z-0 w-[300px] h-[300px] sm:w-[490px] sm:h-[490px] lg:w-[575px] lg:h-[575px] rounded-full border border-dashed border-[#DCEAF4]"
       />
 
       {/* Zone 4: Decorative vertical dashed structural guides matching wireframe */}
@@ -234,20 +231,8 @@ export default function App() {
               </button>
             </div>
 
-            {/* Zone 10 (Bottom-Right Metadata & CTA Block) */}
-            <div className="flex flex-col items-start lg:items-end gap-3">
-              <div className="flex flex-wrap items-center lg:justify-end gap-x-2 gap-y-1 text-xs text-[#4A6B85]">
-                <span className="font-medium text-[#1E3A52]">
-                  {CHAPTER_MILESTONES[0].date} · {CHAPTER_MILESTONES[0].title}
-                </span>
-                <span aria-hidden="true">/</span>
-                <span className="font-medium text-[#1E3A52]">
-                  {CHAPTER_MILESTONES[1].date} · {CHAPTER_MILESTONES[1].title}
-                </span>
-                <span aria-hidden="true">/</span>
-                <span>IIT School of Computing, Colombo</span>
-              </div>
-
+            {/* Zone 10 (Bottom-Right CTA Block) */}
+            <div className="flex flex-col items-start lg:items-end lg:self-center gap-3">
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"

@@ -2,10 +2,10 @@ export type LensId = 'neural' | 'fuzzy' | 'evolutionary';
 
 export type DrawerSectionId =
   | 'overview'
-  | 'artifact'
-  | 'pillars'
-  | 'chapters'
-  | 'connect'
+  | 'about'
+  | 'projects'
+  | 'contact'
+  | 'team'
   | 'programmes'
   | 'join';
 
@@ -60,10 +60,10 @@ export interface NavItem {
 
 export const TOP_NAV_ITEMS: NavItem[] = [
   { id: 'overview', label: 'Overview' },
-  { id: 'artifact', label: 'Artifact' },
-  { id: 'pillars', label: 'CIS Pillars' },
-  { id: 'chapters', label: 'Chapters' },
-  { id: 'connect', label: 'Connect' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+  { id: 'team', label: 'Team' },
 ];
 
 export interface Milestone {
@@ -120,77 +120,105 @@ export const DRAWER_CONTENT: Record<DrawerSectionId, DrawerContent> = {
     primaryActionLabel: 'Explore Flagship Programmes',
     primaryActionTarget: 'programmes',
   },
-  artifact: {
-    eyebrow: 'Interactive 3D Visualization',
-    title: 'Volumetric Neural Point-Cloud Artifact',
+  about: {
+    eyebrow: 'About the Chapter · CIS11',
+    title: 'IEEE CIS Student Branch Chapter at IIT',
     summary:
-      'Constructed in real time from luminous IEEE CIS blue light nodes arranged across cortical hemispheres, subcortical pathways, cerebellum, and orbital signal filaments.',
+      'A student-run technical chapter at the Informatics Institute of Technology focused on artificial intelligence, machine learning, and computational intelligence under IEEE Region 10 and the Sri Lanka Section.',
     items: [
       {
-        heading: 'Drag to Orbit & Inspect',
-        body: 'Click and drag anywhere across the focal canvas to tilt and rotate the volumetric structure with smooth physical damping.',
+        heading: 'Neural Networks & Deep Learning',
+        body: 'Applied representation learning, computer vision, and transformer engineering explored through student build workshops.',
+        meta: 'CIS Pillar 01',
       },
       {
-        heading: 'Hover & Pulse Propagation',
-        body: 'Move your pointer near the structure to excite local nodes, or click to emit a radial luminous blue signal wave.',
+        heading: 'Fuzzy Systems & Evolutionary Computation',
+        body: 'Approximate reasoning, swarm optimization, and nature-inspired algorithms for complex engineering problems.',
+        meta: 'CIS Pillars 02 & 03',
       },
       {
-        heading: 'Replay Assembly & Signal Lenses',
-        body: 'Switch between Neural, Fuzzy, and Evolutionary lenses or replay the inward edge-to-cortex assembly sequence anytime.',
-      },
-    ],
-    primaryActionLabel: 'Join IEEE CIS (@ieeecisiit)',
-    primaryActionTarget: 'join',
-  },
-  pillars: {
-    eyebrow: 'IEEE Computational Intelligence Society',
-    title: 'Three Core Technical Pillars',
-    summary:
-      'Aligned with the global IEEE Computational Intelligence Society taxonomy, chapter tracks focus on nature-inspired computing paradigms.',
-    items: [
-      {
-        heading: '01. Neural Networks & Deep Learning',
-        body: 'Representation learning, computer vision, transformers, and neuromorphic architectures explored through build labs.',
-        meta: 'Neural Lens · 14.2 Hz',
-      },
-      {
-        heading: '02. Fuzzy Systems & Approximate Reasoning',
-        body: 'Interpretable control systems, uncertainty modeling, and hybrid neuro-fuzzy inference pipelines.',
-        meta: 'Fuzzy Lens · 8.6 Hz',
-      },
-      {
-        heading: '03. Evolutionary & Swarm Computation',
-        body: 'Genetic algorithms, multi-objective optimization, and swarm intelligence for complex real-world search spaces.',
-        meta: 'Evolutionary Lens · 21.4 Hz',
+        heading: '24 Oct 2024 & 22 Jan 2025 Milestones',
+        body: 'First introduced via The AI Talk and formally inaugurated during Inception 2025 at IIT Colombo.',
+        meta: 'IIT Student Branch',
       },
     ],
     primaryActionLabel: 'Explore Flagship Programmes',
     primaryActionTarget: 'programmes',
   },
-  chapters: {
-    eyebrow: 'Chapter Directory & Milestones',
-    title: 'IIT Student Branch Chapter (CIS11)',
+  projects: {
+    eyebrow: 'Chapter Initiatives & Projects',
+    title: 'Workshops, Technical Tracks & Competitions',
     summary:
-      'Operating within the Informatics Institute of Technology Student Branch, collaborating across IEEE Sri Lanka Section technical societies.',
+      'Student-driven engineering initiatives spanning hands-on AI/ML build sessions, Colombo industry company visits, and inter-university competitions.',
     items: [
       {
-        heading: '24 Oct 2024 · The AI Talk',
-        body: 'First public chapter announcement session introducing computational intelligence pathways to IIT computing students.',
-        meta: 'Announcement Milestone',
+        heading: 'The AI Talk & Inception 2025',
+        body: 'Practitioner dialogues and inaugural technical sessions introducing undergraduates to modern computational intelligence workflows.',
+        meta: 'Flagship Series',
       },
       {
-        heading: '22 Jan 2025 · Inception 2025',
-        body: 'Inaugural assembly establishing chapter leadership, student membership onboarding, and the annual technical calendar.',
-        meta: 'Chapter Inauguration',
+        heading: 'Hands-On AI & ML Build Labs',
+        body: 'Peer-led coding workshops covering model training, neural architectures, and applied data engineering.',
+        meta: 'Technical Track',
       },
       {
-        heading: 'Colombo Industry & Research Links',
-        body: 'Curated company visits and technical mentorship bridging Sri Lankan AI engineering teams with undergraduate researchers.',
-        meta: 'IEEE Region 10 · CIS11',
+        heading: 'Company Visits & Inter-University Challenges',
+        body: 'Industry engineering visits in Colombo alongside competitive datathons and IEEE Region 10 problem-solving sprints.',
+        meta: 'Industry & Compete',
       },
     ],
-    primaryActionLabel: 'Connect with @ieeecisiit',
-    primaryActionTarget: 'connect',
+    primaryActionLabel: 'Join IEEE CIS (@ieeecisiit)',
+    primaryActionTarget: 'join',
+  },
+  contact: {
+    eyebrow: 'Chapter Channels',
+    title: 'Contact IEEE CIS IIT',
+    summary:
+      'Connect with our student leadership for workshop updates, industry partnerships, company visit collaborations, and chapter membership inquiries.',
+    items: [
+      {
+        heading: 'Official Chapter Handle',
+        body: 'Reach out and follow announcements, event recaps, and technical spotlights via @ieeecisiit across IEEE IIT student channels.',
+        meta: '@ieeecisiit',
+      },
+      {
+        heading: 'Campus Location',
+        body: 'Informatics Institute of Technology (IIT), School of Computing, Colombo, Sri Lanka.',
+        meta: 'CIS11 · Sri Lanka Section',
+      },
+      {
+        heading: 'IEEE Region 10 Affiliation',
+        body: 'Part of the IEEE Computational Intelligence Society Student Branch network in Asia-Pacific Region 10.',
+        meta: 'IEEE CIS Network',
+      },
+    ],
+    primaryActionLabel: 'Join IEEE CIS (@ieeecisiit)',
+    primaryActionTarget: 'join',
+  },
+  team: {
+    eyebrow: 'Student Leadership · IIT Colombo',
+    title: 'Chapter Executive & Technical Team',
+    summary:
+      'Organized and led by Informatics Institute of Technology undergraduates passionate about advancing computational intelligence across campus.',
+    items: [
+      {
+        heading: 'Chapter Executive Committee',
+        body: 'Coordinates IEEE CIS Student Branch governance, IEEE Sri Lanka Section alignment, and annual chapter strategy.',
+        meta: 'CIS11 Governance',
+      },
+      {
+        heading: 'Technical & Research Leads',
+        body: 'Designs workshop curricula, mentors competition squads, and curates peer-led AI and machine learning tracks.',
+        meta: 'AI / ML Tracks',
+      },
+      {
+        heading: 'Industry & Programme Coordinators',
+        body: 'Connects IIT students with Sri Lankan AI practitioners through guest talks, company visits, and inter-university events.',
+        meta: '@ieeecisiit',
+      },
+    ],
+    primaryActionLabel: 'Join IEEE CIS (@ieeecisiit)',
+    primaryActionTarget: 'join',
   },
   programmes: {
     eyebrow: 'Flagship Programmes',
@@ -212,31 +240,6 @@ export const DRAWER_CONTENT: Record<DrawerSectionId, DrawerContent> = {
         heading: 'Company Visits & Datathons',
         body: 'Guided engineering site visits in Colombo alongside competitive machine learning sprints and IEEE Region 10 challenges.',
         meta: 'Annual Chapter Track',
-      },
-    ],
-    primaryActionLabel: 'Join IEEE CIS (@ieeecisiit)',
-    primaryActionTarget: 'join',
-  },
-  connect: {
-    eyebrow: 'Chapter Channels',
-    title: 'Connect with IEEE CIS IIT',
-    summary:
-      'Stay updated on upcoming workshops, research spotlights, company visits, and competition teams at IIT Colombo.',
-    items: [
-      {
-        heading: 'Official Chapter Handle',
-        body: 'Follow chapter announcements, event recaps, and technical spotlights via @ieeecisiit across IEEE IIT student channels.',
-        meta: '@ieeecisiit',
-      },
-      {
-        heading: 'Campus Presence',
-        body: 'Informatics Institute of Technology (IIT), School of Computing, Colombo, Sri Lanka.',
-        meta: 'CIS11 · Sri Lanka Section',
-      },
-      {
-        heading: 'IEEE Region 10 Affiliation',
-        body: 'Part of the IEEE Computational Intelligence Society Student Branch network in Asia-Pacific Region 10.',
-        meta: 'IEEE CIS Global Network',
       },
     ],
     primaryActionLabel: 'Join IEEE CIS (@ieeecisiit)',

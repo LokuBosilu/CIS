@@ -37,7 +37,7 @@ export const HeroHeader: React.FC<HeroHeaderProps> = ({
             src="/assets/aistudio/CIS_LOGO_COLORED__1_-removebg-preview_40375b8d.png"
             alt="Informatics Institute of Technology IEEE Student Branch — A Student Chapter of the IEEE Computational Intelligence Society"
             referrerPolicy="no-referrer"
-            className="h-14 sm:h-20 lg:h-[88px] w-auto max-w-[270px] sm:max-w-[400px] lg:max-w-[440px] object-contain transition-transform duration-200 group-hover:scale-[1.015]"
+            className="h-16 sm:h-24 lg:h-[108px] w-auto max-w-[290px] sm:max-w-[440px] lg:max-w-[520px] object-contain transition-transform duration-200 group-hover:scale-[1.015]"
           />
         </a>
 
@@ -47,23 +47,25 @@ export const HeroHeader: React.FC<HeroHeaderProps> = ({
           className="hidden md:flex items-center gap-6 lg:gap-7"
         >
           {TOP_NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isHeroDefault = item.id === 'overview' && activeSection === null;
+            const isActive = activeSection === item.id || isHeroDefault;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                aria-expanded={isActive}
-                className={`relative py-1.5 text-[13px] lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3] rounded-sm ${
+                aria-expanded={activeSection === item.id}
+                aria-current={isHeroDefault ? 'page' : undefined}
+                className={`relative py-1.5 text-[13px] lg:text-sm whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3] rounded-sm ${
                   isActive
-                    ? 'text-[#03395E]'
-                    : 'text-[#1E3A52] hover:text-[#009FE3]'
+                    ? 'font-semibold text-[#0277BD]'
+                    : 'font-medium text-[#1E3A52] hover:text-[#009FE3]'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#009FE3] transition-transform duration-150 origin-left ${
+                  className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[#009FE3] transition-transform duration-150 origin-left ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -90,20 +92,25 @@ export const HeroHeader: React.FC<HeroHeaderProps> = ({
           aria-label="Mobile hero navigation"
           className="md:hidden mt-3 rounded-xl border border-[#DCEAF4] bg-[#F6FAFD] shadow-lg p-2 flex flex-col gap-1"
         >
-          {TOP_NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleNavClick(item.id)}
-              className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                activeSection === item.id
-                  ? 'bg-[#EBF4FA] text-[#03395E]'
-                  : 'text-[#1E3A52] hover:bg-[#EBF4FA]/70'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+          {TOP_NAV_ITEMS.map((item) => {
+            const isHeroDefault = item.id === 'overview' && activeSection === null;
+            const isActive = activeSection === item.id || isHeroDefault;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                aria-current={isHeroDefault ? 'page' : undefined}
+                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm transition-colors ${
+                  isActive
+                    ? 'bg-[#EBF4FA] font-semibold text-[#0277BD]'
+                    : 'font-medium text-[#1E3A52] hover:bg-[#EBF4FA]/70'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
       )}
     </header>

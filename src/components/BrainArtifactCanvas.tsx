@@ -424,9 +424,9 @@ export const BrainArtifactCanvas: React.FC<BrainArtifactCanvasProps> = ({
     let hoverTiltY = 0;
     let lastHoverRaycast = 0;
 
-    let currentCamZ = 7.2;
-    let currentGroupY = 0.74;
-    let currentGroupScale = 0.66;
+    let currentCamZ = 6.9;
+    let currentGroupY = 0.70;
+    let currentGroupScale = 0.86;
 
     const pulseAnchors = [
       new THREE.Vector3(0.0, 0.25, 0.65),
@@ -689,9 +689,9 @@ export const BrainArtifactCanvas: React.FC<BrainArtifactCanvasProps> = ({
       const w = container?.clientWidth || window.innerWidth;
       const h = container?.clientHeight || window.innerHeight;
       const isCompact = w < 768;
-      const targetCamZ = isCompact ? 7.4 : 7.0;
-      const targetY = isCompact ? 1.24 : h < 820 ? 0.56 : 0.64;
-      const baseScale = isCompact ? 0.52 : h < 820 ? 0.76 : 0.86;
+      const targetCamZ = isCompact ? 7.2 : 6.7;
+      const targetY = isCompact ? 1.28 : h < 820 ? 0.56 : 0.64;
+      const baseScale = isCompact ? 0.60 : h < 820 ? 0.88 : 1.02;
       const targetScale = baseScale * (1.0 + (isReduced ? 0 : hoverBlend * 0.045));
 
       currentCamZ = THREE.MathUtils.damp(currentCamZ, targetCamZ, 5.0, dt);
