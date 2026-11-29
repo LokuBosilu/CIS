@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { DrawerSectionId, TOP_NAV_ITEMS } from '../data/chapterContent';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { NavSectionId, TOP_NAV_ITEMS } from '../data/chapterContent';
 
 interface HeroHeaderProps {
-  activeSection: DrawerSectionId | null;
-  onSelectSection: (section: DrawerSectionId) => void;
+  activeSection: NavSectionId | null;
+  onSelectSection: (section: NavSectionId) => void;
   onResetHero: () => void;
 }
 
@@ -15,7 +15,7 @@ export const HeroHeader: React.FC<HeroHeaderProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (id: DrawerSectionId) => {
+  const handleNavClick = (id: NavSectionId) => {
     setMobileMenuOpen(false);
     onSelectSection(id);
   };
@@ -25,7 +25,7 @@ export const HeroHeader: React.FC<HeroHeaderProps> = ({
       <div className="mx-auto max-w-[1440px] flex items-center justify-between gap-6">
         {/* Zone 1 (Top-Left Header Brand): IEEE CIS IIT Student Branch Chapter logo */}
         <a
-          href="#hero-top"
+          href="#overview"
           onClick={(e) => {
             e.preventDefault();
             setMobileMenuOpen(false);
@@ -41,28 +41,35 @@ export const HeroHeader: React.FC<HeroHeaderProps> = ({
           />
         </a>
 
-        {/* Zone 2 (Top-Right Navigation Bar): Clean single-line links */}
+        {/* Zone 2 (Top-Right Navigation Bar): Overview, About, Projects, Contact, Team ↗ */}
         <nav
           aria-label="Hero chapter navigation"
           className="hidden md:flex items-center gap-6 lg:gap-7"
         >
           {TOP_NAV_ITEMS.map((item) => {
-            const isHeroDefault = item.id === 'overview' && activeSection === null;
+            const isHeroDefault =
+              item.id === 'overview' &&
+              (activeSection === null || activeSection === 'overview');
             const isActive = activeSection === item.id || isHeroDefault;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                aria-expanded={activeSection === item.id}
-                aria-current={isHeroDefault ? 'page' : undefined}
-                className={`relative py-1.5 text-[13px] lg:text-sm whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3] rounded-sm ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative py-1.5 text-[13px] lg:text-sm inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3] rounded-sm ${
                   isActive
                     ? 'font-semibold text-[#0277BD]'
                     : 'font-medium text-[#1E3A52] hover:text-[#009FE3]'
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.isExternalView && (
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[#009FE3] shrink-0"
+                    aria-hidden="true"
+                  />
+                )}
                 <span
                   aria-hidden="true"
                   className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[#009FE3] transition-transform duration-150 origin-left ${
@@ -93,21 +100,29 @@ export const HeroHeader: React.FC<HeroHeaderProps> = ({
           className="md:hidden mt-3 rounded-xl border border-[#DCEAF4] bg-[#F6FAFD] shadow-lg p-2 flex flex-col gap-1"
         >
           {TOP_NAV_ITEMS.map((item) => {
-            const isHeroDefault = item.id === 'overview' && activeSection === null;
+            const isHeroDefault =
+              item.id === 'overview' &&
+              (activeSection === null || activeSection === 'overview');
             const isActive = activeSection === item.id || isHeroDefault;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                aria-current={isHeroDefault ? 'page' : undefined}
-                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm transition-colors ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm flex items-center justify-between transition-colors ${
                   isActive
                     ? 'bg-[#EBF4FA] font-semibold text-[#0277BD]'
                     : 'font-medium text-[#1E3A52] hover:bg-[#EBF4FA]/70'
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.isExternalView && (
+                  <ArrowUpRight
+                    className="w-4 h-4 text-[#009FE3]"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}

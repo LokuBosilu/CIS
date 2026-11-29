@@ -1,9 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { AboutSection } from './components/AboutSection';
 import { BrainArtifactCanvas } from './components/BrainArtifactCanvas';
+import { CommentsSection } from './components/CommentsSection';
+import { ContactSection } from './components/ContactSection';
+import { GallerySection } from './components/GallerySection';
 import { HeroDrawer } from './components/HeroDrawer';
 import { HeroHeader } from './components/HeroHeader';
-import { DrawerSectionId } from './data/chapterContent';
+import { ProjectsSection } from './components/ProjectsSection';
+import { SiteFooter } from './components/SiteFooter';
+import { TeamView } from './components/TeamView';
+import { DrawerSectionId, NavSectionId } from './data/chapterContent';
 
 const AUTO_PULSE_INTERVAL_MS = 3500;
 const BOOT_FADE_MS = 1850;
@@ -58,6 +65,8 @@ export default function App() {
 
   const [isBootFading, setIsBootFading] = useState(false);
   const [pulseCount, setPulseCount] = useState(0);
+  const [activeNav, setActiveNav] = useState<NavSectionId>('overview');
+  const [showTeamView, setShowTeamView] = useState(false);
   const [activeDrawer, setActiveDrawer] = useState<DrawerSectionId | null>(null);
 
   // 2-second initial reveal overlay anchored after first paint before inward 3D particle assembly
@@ -85,14 +94,34 @@ export default function App() {
 
   // Fixed-timeframe automatic pulses across the 3D artifact
   useEffect(() => {
-    if (isBooting || reducedMotion || assemblyState !== 'ready') {
+    if (isBooting || reducedMotion || assemblyState !== 'ready' || showTeamView) {
       return;
     }
     const intervalId = window.setInterval(() => {
       setPulseCount((c) => c + 1);
     }, AUTO_PULSE_INTERVAL_MS);
     return () => window.clearInterval(intervalId);
-  }, [isBooting, reducedMotion, assemblyState]);
+  }, [isBooting, reducedMotion, assemblyState, showTeamView]);
+
+  // Track active section smoothly during scroll
+  useEffect(() => {
+    if (showTeamView) return;
+    const ids: NavSectionId[] = ['overview', 'about', 'projects', 'contact'];
+    const handleScroll = () => {
+      const scrollMid = window.scrollY + window.innerHeight * 0.32;
+      let current: NavSectionId = 'overview';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollMid) {
+          current = id;
+        }
+      }
+      setActiveNav(current);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [showTeamView]);
 
   const handleAssemblyComplete = useCallback(() => {
     setAssemblyState('ready');
@@ -102,12 +131,51 @@ export default function App() {
     setPulseCount((c) => c + 1);
   }, []);
 
+  const scrollToSection = useCallback(
+    (id: NavSectionId) => {
+      if (id === 'team') {
+        setShowTeamView(true);
+        setActiveNav('team');
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        return;
+      }
+
+      const doScroll = () => {
+        setActiveNav(id);
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({
+            behavior: reducedMotion ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      };
+
+      if (showTeamView) {
+        setShowTeamView(false);
+        window.requestAnimationFrame(doScroll);
+      } else {
+        doScroll();
+      }
+    },
+    [showTeamView, reducedMotion]
+  );
+
+  const handleResetOverview = useCallback(() => {
+    setShowTeamView(false);
+    setActiveNav('overview');
+    setActiveDrawer(null);
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  }, [reducedMotion]);
+
   return (
     <div
       data-hero-state={assemblyState}
       data-lens="neural"
-      data-view="orbital"
-      className="relative min-h-dvh lg:h-dvh w-full overflow-x-hidden lg:overflow-hidden hero-canvas-backdrop flex flex-col justify-between"
+      data-view={showTeamView ? 'team' : 'orbital'}
+      className="relative min-h-dvh w-full overflow-x-hidden bg-[#F6FAFD] text-[#03253E]"
     >
       {/* Initial 2-second loading overlay before inward assembly */}
       {isBooting && (
@@ -131,10 +199,10 @@ export default function App() {
         </div>
       )}
 
-      {/* Soft light-mode background image layered behind the 3D hero artifact */}
+      {/* Consistent minimalist light-mode background across the entire web application */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[78%] z-0 overflow-hidden"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#F6FAFD]"
       >
         <img
           src="/assets/aistudio/Gemini_Generated_Image_vpihxzvpihxzvpih_bef20cb8.jpg"
@@ -143,122 +211,154 @@ export default function App() {
           onError={(e) => {
             e.currentTarget.style.display = 'none';
           }}
-          className="w-full h-full object-cover object-center opacity-80"
+          className="w-full h-full object-cover object-center opacity-75"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_68%_at_50%_40%,transparent_38%,rgba(246,250,253,0.72)_84%,#F6FAFD_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-[#F6FAFD]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_78%_72%_at_50%_40%,transparent_34%,rgba(246,250,253,0.68)_84%,#F6FAFD_100%)]" />
       </div>
 
-      {/* Subtle architectural focal guide ring for Zone 3 (Hero Visual) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[24%] sm:top-[35%] lg:top-[37%] -translate-x-1/2 -translate-y-1/2 z-0 w-[300px] h-[300px] sm:w-[490px] sm:h-[490px] lg:w-[575px] lg:h-[575px] rounded-full border border-dashed border-[#DCEAF4]"
-      />
+      {/* Dedicated Team View (separate from the main vertical content flow) */}
+      {showTeamView ? (
+        <TeamView
+          onSelectNav={scrollToSection}
+          onBackToOverview={handleResetOverview}
+        />
+      ) : (
+        <>
+          <main className="relative z-10 w-full">
+            {/* HERO SECTION (100% preserved layout, top navbar, 3D artifact, headline, subheader & CTAs) */}
+            <section
+              id="overview"
+              className="relative min-h-dvh lg:h-dvh w-full overflow-x-hidden lg:overflow-hidden hero-canvas-backdrop flex flex-col justify-between"
+            >
+            {/* Subtle architectural focal guide ring for Zone 3 (Hero Visual) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[24%] sm:top-[35%] lg:top-[37%] -translate-x-1/2 -translate-y-1/2 z-0 w-[300px] h-[300px] sm:w-[490px] sm:h-[490px] lg:w-[575px] lg:h-[575px] rounded-full border border-dashed border-[#DCEAF4]"
+            />
 
-      {/* Zone 4: Decorative vertical dashed structural guides matching wireframe */}
-      <div
-        aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute left-[15%] top-[40%] h-[42%] w-16 rounded-lg border border-dashed border-[#DCEAF4] bg-[#EBF4FA]/35 z-0"
-      />
-      <div
-        aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute right-[21%] top-[43%] h-[34%] w-14 rounded-lg border border-dashed border-[#DCEAF4] bg-[#EBF4FA]/35 z-0"
-      />
-      <div
-        aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute right-[5.5%] top-[50%] h-[22%] w-10 rounded-lg border border-dashed border-[#DCEAF4] bg-[#EBF4FA]/35 z-0"
-      />
+            {/* Zone 4: Decorative vertical dashed structural guides matching wireframe */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute left-[15%] top-[40%] h-[42%] w-16 rounded-lg border border-dashed border-[#DCEAF4] bg-[#EBF4FA]/35 z-0"
+            />
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute right-[21%] top-[43%] h-[34%] w-14 rounded-lg border border-dashed border-[#DCEAF4] bg-[#EBF4FA]/35 z-0"
+            />
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute right-[5.5%] top-[50%] h-[22%] w-10 rounded-lg border border-dashed border-[#DCEAF4] bg-[#EBF4FA]/35 z-0"
+            />
 
-      {/* Interactive 3D Hero Artifact Canvas (Zone 3 orbital focal core + edge-inward assembly) */}
-      <BrainArtifactCanvas
-        lensMode="neural"
-        assemblyActive={assemblyActive}
-        replayCount={0}
-        pulseCount={pulseCount}
-        reducedMotion={reducedMotion}
-        onPulse={handleCanvasPulse}
-        onAssemblyComplete={handleAssemblyComplete}
-      />
+            {/* Interactive 3D Hero Artifact Canvas (Zone 3 orbital focal core + edge-inward assembly) */}
+            <BrainArtifactCanvas
+              lensMode="neural"
+              assemblyActive={assemblyActive}
+              replayCount={0}
+              pulseCount={pulseCount}
+              reducedMotion={reducedMotion}
+              onPulse={handleCanvasPulse}
+              onAssemblyComplete={handleAssemblyComplete}
+            />
 
-      {/* Zones 1 & 2: Top Navigation Bar */}
-      <HeroHeader
-        activeSection={activeDrawer}
-        onSelectSection={(id) => setActiveDrawer(id)}
-        onResetHero={() => setActiveDrawer(null)}
-      />
+            {/* Zones 1 & 2: Top Navigation Bar */}
+            <HeroHeader
+              activeSection={activeNav}
+              onSelectSection={scrollToSection}
+              onResetHero={handleResetOverview}
+            />
 
-      {/* Upper-Center Focal Spacer keeping Zone 3 100% unobstructed */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none flex-1 min-h-[260px] sm:min-h-[350px] lg:min-h-[410px]"
-      />
+            {/* Upper-Center Focal Spacer keeping Zone 3 100% unobstructed */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none flex-1 min-h-[260px] sm:min-h-[350px] lg:min-h-[410px]"
+            />
 
-      {/* Lower Hero Composition: Zones 6, 7, 8, 9, 10 */}
-      <main className="relative z-20 pointer-events-none w-full px-5 sm:px-8 lg:px-10 pb-5 sm:pb-7">
-        <div className="mx-auto max-w-[1440px]">
-          {/* Zone 6: Full-Width Display Headline */}
-          <div className="mb-3 sm:mb-4">
-            <h1 className="font-display font-bold tracking-[-0.03em] text-[#03253E] text-[clamp(1.75rem,3.25vw,2.95rem)] leading-[1.08] text-balance">
-              Where Computational Intelligence Comes Alive
-            </h1>
-          </div>
+            {/* Lower Hero Composition: Zones 6, 8, 9, 10 */}
+            <div className="relative z-20 pointer-events-none w-full px-5 sm:px-8 lg:px-10 pb-5 sm:pb-7">
+              <div className="mx-auto max-w-[1440px]">
+                {/* Zone 6: Full-Width Display Headline */}
+                <div className="mb-3 sm:mb-4">
+                  <h1 className="font-display font-bold tracking-[-0.03em] text-[#03253E] text-[clamp(1.75rem,3.25vw,2.95rem)] leading-[1.08] text-balance">
+                    Where Computational Intelligence Comes Alive
+                  </h1>
+                </div>
 
-          {/* Bottom Row: Zone 8 (Left), Zone 9 (Center), Zone 10 (Right) */}
-          <div className="pointer-events-auto pt-4 border-t border-[#DCEAF4] grid grid-cols-1 lg:grid-cols-[1.1fr_auto_1.25fr] items-end gap-5 lg:gap-8">
-            {/* Zone 8 (Bottom-Left Chapter Callout) */}
-            <div className="max-w-md">
-              <p className="text-xs font-semibold text-[#0277BD] tracking-wide">
-                IEEE Region 10 · Sri Lanka Section · CIS11
-              </p>
-              <p className="mt-1 text-[13px] sm:text-sm leading-relaxed text-[#1E3A52]">
-                A student-run technical chapter at the Informatics Institute of
-                Technology focused on artificial intelligence, machine learning, and
-                computational intelligence—connecting students with industry
-                practitioners through workshops, company visits, and
-                inter-university competitions.
-              </p>
-            </div>
+                {/* Bottom Row: Zone 8 (Left), Zone 9 (Center), Zone 10 (Right) */}
+                <div className="pointer-events-auto pt-4 border-t border-[#DCEAF4] grid grid-cols-1 lg:grid-cols-[1.1fr_auto_1.25fr] items-end gap-5 lg:gap-8">
+                  {/* Zone 8 (Bottom-Left Chapter Callout) */}
+                  <div className="max-w-md">
+                    <p className="text-xs font-semibold text-[#0277BD] tracking-wide">
+                      IEEE Region 10 · Sri Lanka Section · CIS11
+                    </p>
+                    <p className="mt-1 text-[13px] sm:text-sm leading-relaxed text-[#1E3A52]">
+                      A student-run technical chapter at the Informatics Institute of
+                      Technology focused on artificial intelligence, machine learning, and
+                      computational intelligence—connecting students with industry
+                      practitioners through workshops, company visits, and
+                      inter-university competitions.
+                    </p>
+                  </div>
 
-            {/* Zone 9 (Bottom-Center Action Cue) */}
-            <div className="flex justify-center order-last lg:order-none">
-              <button
-                type="button"
-                onClick={() => setActiveDrawer('overview')}
-                className="group inline-flex flex-col items-center gap-1 px-4 py-1.5 rounded-lg text-xs font-semibold text-[#03395E] hover:text-[#009FE3] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
-              >
-                <span>Explore Chapter</span>
-                <ChevronDown className="w-4 h-4 text-[#009FE3] transition-transform duration-150 group-hover:translate-y-0.5" />
-              </button>
-            </div>
+                  {/* Zone 9 (Bottom-Center Action Cue) */}
+                  <div className="flex justify-center order-last lg:order-none">
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('about')}
+                      className="group inline-flex flex-col items-center gap-1 px-4 py-1.5 rounded-lg text-xs font-semibold text-[#03395E] hover:text-[#009FE3] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
+                    >
+                      <span>Explore Chapter</span>
+                      <ChevronDown className="w-4 h-4 text-[#009FE3] transition-transform duration-150 group-hover:translate-y-0.5" />
+                    </button>
+                  </div>
 
-            {/* Zone 10 (Bottom-Right CTA Block) */}
-            <div className="flex flex-col items-start lg:items-end lg:self-center gap-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveDrawer('programmes')}
-                  className="px-4 py-2.5 rounded-lg bg-[#03395E] text-white text-xs sm:text-[13px] font-semibold hover:bg-[#02263F] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
-                >
-                  Explore Flagship Programmes
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveDrawer('join')}
-                  className="px-4 py-2.5 rounded-lg border border-[#DCEAF4] bg-white text-[#03395E] text-xs sm:text-[13px] font-semibold hover:border-[#009FE3] hover:text-[#0277BD] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
-                >
-                  Join IEEE CIS (@ieeecisiit)
-                </button>
+                  {/* Zone 10 (Bottom-Right CTA Block) */}
+                  <div className="flex flex-col items-start lg:items-end lg:self-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection('projects')}
+                        className="px-4 py-2.5 rounded-lg bg-[#03395E] text-white text-xs sm:text-[13px] font-semibold hover:bg-[#02263F] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
+                      >
+                        Explore Flagship Programmes
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveDrawer('join')}
+                        className="px-4 py-2.5 rounded-lg border border-[#DCEAF4] bg-white text-[#03395E] text-xs sm:text-[13px] font-semibold hover:border-[#009FE3] hover:text-[#0277BD] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
+                      >
+                        Join IEEE CIS (@ieeecisiit)
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </main>
+          </section>
 
-      {/* Compact Hero Popover Drawer (Overview, Artifact, Pillars, Chapters, Programmes, Connect, Join) */}
+          {/* Content Sections Underneath the Hero matching home_page_content_body_wireframe */}
+          <AboutSection onOpenTeam={() => scrollToSection('team')} />
+          <GallerySection />
+          <ProjectsSection />
+          <CommentsSection />
+          <ContactSection />
+          </main>
+          <SiteFooter onNavigate={scrollToSection} />
+        </>
+      )}
+
+      {/* Compact Popover Drawer for Join IEEE CIS (@ieeecisiit) */}
       <HeroDrawer
         section={activeDrawer}
         onClose={() => setActiveDrawer(null)}
-        onNavigate={(target) => setActiveDrawer(target)}
+        onNavigate={(target) => {
+          if (target === 'about' || target === 'projects' || target === 'contact' || target === 'team') {
+            setActiveDrawer(null);
+            scrollToSection(target);
+          } else {
+            setActiveDrawer(target);
+          }
+        }}
       />
     </div>
   );
