@@ -4,6 +4,7 @@ import connectxVisitImg from '../assets/images/project_connectx_visit_1795935561
 
 const BOTWARS_PHOTO_URL = '/assets/aistudio/botwars-192_080a5ae2.jpg';
 const MODELX_PHOTO_URL = '/assets/aistudio/Model_x_2e202e50.jpg';
+const MODELX_V2_PHOTO_URL = '/assets/aistudio/127_aafac03f.jpg';
 
 export type LensId = 'neural' | 'fuzzy' | 'evolutionary';
 
@@ -180,8 +181,8 @@ export const GALLERY_ITEMS: GalleryCardItem[] = [
     title: 'Model X 2.0 & ML Academy',
     edition: 'Prep Workshops & Finals',
     caption: 'Dedicated preparation bootcamps and ML Academy tracks leading into the Model X 2.0 finals.',
-    image: prestigeWorkshopImg,
-    imageAlt: 'Undergraduate ML engineers participating in Model X 2.0 preparation academy',
+    image: MODELX_V2_PHOTO_URL,
+    imageAlt: 'Model X 2.0 & ML Academy organizing team at Informatics Institute of Technology',
   },
 ];
 
