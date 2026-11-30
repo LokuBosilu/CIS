@@ -466,6 +466,7 @@ export const CONTACT_DETAILS = {
   chairRole: 'Chapter Chair · IEEE CIS IIT',
   chairEmail: 'jayani.20250666@iit.ac.lk',
   branchEmail: 'ieee@iit.ac.lk',
+  inquiryEmail: 'ieeecis@iit.ac.lk',
   handle: '@ieeecisiit',
   address: 'IIT School of Computing, 10 Trelawney Place, Colombo 00400, Sri Lanka',
   channels: [

@@ -4,53 +4,78 @@ import {
   Globe,
   Instagram,
   Linkedin,
+  Loader2,
   Mail,
   Send,
   User,
 } from 'lucide-react';
 import { CONTACT_DETAILS } from '../data/chapterContent';
+import {
+  CONTACT_RECIPIENT_EMAIL,
+  submitContactInquiry,
+} from '../utils/contactSubmission';
+
+function triggerMailtoFallback(href: string): boolean {
+  if (typeof document === 'undefined') return false;
+  try {
+    const link = document.createElement('a');
+    link.href = href;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: 'success' | 'error';
     text: string;
+    mailtoHref?: string;
   } | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanName = name.trim();
-    const cleanEmail = email.trim();
-    const cleanSubject = subject.trim();
-    const cleanMsg = message.trim();
+    if (isSubmitting) return;
 
-    if (!cleanName || !cleanEmail || !cleanSubject || !cleanMsg) {
-      setFeedback({
-        type: 'error',
-        text: 'Please complete your name, email address, subject, and message.',
-      });
-      return;
-    }
+    setFeedback(null);
+    setIsSubmitting(true);
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      setFeedback({
-        type: 'error',
-        text: 'Please enter a valid email address.',
-      });
-      return;
-    }
+    const configuredEndpoint =
+      (
+        import.meta as {
+          env?: Record<string, string | undefined>;
+        }
+      ).env?.VITE_CONTACT_ENDPOINT ?? '';
 
-    setFeedback({
-      type: 'success',
-      text: `Thank you, ${cleanName}. Your message "${cleanSubject}" for IEEE CIS IIT (${CONTACT_DETAILS.branchEmail}) has been recorded.`,
+    const result = await submitContactInquiry({
+      input: { name, email, subject, message },
+      recipient: CONTACT_DETAILS.inquiryEmail || CONTACT_RECIPIENT_EMAIL,
+      endpoint: configuredEndpoint,
+      openMailto: triggerMailtoFallback,
     });
-    setName('');
-    setEmail('');
-    setSubject('');
-    setMessage('');
+
+    setIsSubmitting(false);
+    setFeedback({
+      type: result.status,
+      text: result.text,
+      mailtoHref: result.mailtoHref,
+    });
+
+    if (result.status === 'success') {
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+    }
   };
 
   return (
@@ -186,14 +211,16 @@ export const ContactSection: React.FC = () => {
                   </label>
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
+                    disabled={isSubmitting}
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
                       if (feedback) setFeedback(null);
                     }}
                     placeholder="Kasun Perera"
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-[#03253E] placeholder:text-[#64748B] focus:border-[#009FE3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009FE3]/20 transition-colors"
+                    className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-[#03253E] placeholder:text-[#64748B] focus:border-[#009FE3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009FE3]/20 transition-colors disabled:opacity-60"
                   />
                 </div>
 
@@ -206,14 +233,16 @@ export const ContactSection: React.FC = () => {
                   </label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
+                    disabled={isSubmitting}
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
                       if (feedback) setFeedback(null);
                     }}
                     placeholder="you@iit.ac.lk"
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-[#03253E] placeholder:text-[#64748B] focus:border-[#009FE3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009FE3]/20 transition-colors"
+                    className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-[#03253E] placeholder:text-[#64748B] focus:border-[#009FE3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009FE3]/20 transition-colors disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -227,14 +256,16 @@ export const ContactSection: React.FC = () => {
                 </label>
                 <input
                   id="contact-subject"
+                  name="subject"
                   type="text"
+                  disabled={isSubmitting}
                   value={subject}
                   onChange={(e) => {
                     setSubject(e.target.value);
                     if (feedback) setFeedback(null);
                   }}
                   placeholder="Partnership, Workshop, or Membership Inquiry"
-                  className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-[#03253E] placeholder:text-[#64748B] focus:border-[#009FE3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009FE3]/20 transition-colors"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-[#03253E] placeholder:text-[#64748B] focus:border-[#009FE3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009FE3]/20 transition-colors disabled:opacity-60"
                 />
               </div>
 
@@ -247,36 +278,64 @@ export const ContactSection: React.FC = () => {
                 </label>
                 <textarea
                   id="contact-message"
+                  name="message"
                   rows={5}
+                  disabled={isSubmitting}
                   value={message}
                   onChange={(e) => {
                     setMessage(e.target.value);
                     if (feedback) setFeedback(null);
                   }}
                   placeholder="Tell us how you would like to collaborate with IEEE CIS IIT..."
-                  className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-[#03253E] placeholder:text-[#64748B] focus:border-[#009FE3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009FE3]/20 transition-colors resize-none"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8FBFE] px-3.5 py-2.5 text-sm text-[#03253E] placeholder:text-[#64748B] focus:border-[#009FE3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#009FE3]/20 transition-colors resize-none disabled:opacity-60"
                 />
               </div>
 
-              {feedback && (
-                <p
+              {isSubmitting && (
+                <div
                   role="status"
-                  className={`rounded-lg px-3.5 py-2.5 text-xs font-medium ${
+                  aria-live="polite"
+                  className="rounded-lg px-3.5 py-2.5 text-xs font-medium bg-[#F0F9FF] text-[#0369A1] border border-[#BAE6FD] flex items-center gap-2"
+                >
+                  <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
+                  <span>Routing your inquiry to {CONTACT_RECIPIENT_EMAIL}...</span>
+                </div>
+              )}
+
+              {!isSubmitting && feedback && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`rounded-lg px-3.5 py-2.5 text-xs font-medium space-y-1.5 ${
                     feedback.type === 'error'
                       ? 'bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]'
                       : 'bg-[#F0F9FF] text-[#0369A1] border border-[#BAE6FD]'
                   }`}
                 >
-                  {feedback.text}
-                </p>
+                  <p>{feedback.text}</p>
+                  {feedback.mailtoHref && (
+                    <a
+                      href={feedback.mailtoHref}
+                      className="inline-flex items-center gap-1.5 font-semibold underline underline-offset-2 hover:opacity-80"
+                    >
+                      <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Open email draft to {CONTACT_RECIPIENT_EMAIL}</span>
+                    </a>
+                  )}
+                </div>
               )}
 
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#03395E] text-white text-sm font-semibold hover:bg-[#025A8E] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#03395E] text-white text-sm font-semibold hover:bg-[#025A8E] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3] disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                <Send className="w-4 h-4 text-[#7DD3FC]" aria-hidden="true" />
-                <span>Send Message</span>
+                {isSubmitting ? (
+                  <Loader2 className="w-4 h-4 text-[#7DD3FC] animate-spin" aria-hidden="true" />
+                ) : (
+                  <Send className="w-4 h-4 text-[#7DD3FC]" aria-hidden="true" />
+                )}
+                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
               </button>
             </form>
           </div>
