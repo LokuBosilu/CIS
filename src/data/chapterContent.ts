@@ -206,7 +206,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     shortDescription:
       'AI/ML workshop, meetup & forum series covering technical upskilling, career readiness, AI governance, bias, privacy, deepfakes, prompt injection, and ISO/IEC 42001.',
     fullSummary:
-      'PRESTIGE is the chapter’s flagship AI/ML technical upskilling and dialogue series. Volume 1 (2025) focused on applied machine learning engineering and career readiness, while Volume 2 (2026) expanded into trustworthy AI governance, algorithmic bias, data privacy, deepfake resilience, prompt injection security, and ISO/IEC 42001 management standards.',
+      "PRESTIGE is the chapter's flagship AI workshop series introducing students to AI and ML through structured, concept-driven learning. Prestige 1.0 paired foundational AI and hands-on RAG sessions with an industry meetup and expert panel, while Volume 2 expands into a progressive six-month series building core fundamentals toward real-world AI and ML applications.",
     tags: ['Workshops', 'AI Governance', 'ISO/IEC 42001'],
     highlights: [
       { label: 'Volume 1 (2025)', detail: 'Technical ML upskilling labs and industry career readiness meetups.' },
@@ -223,7 +223,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     shortDescription:
       'On-site technology company visit series connecting IIT students with engineering teams at PickMe, TIQRI, ADA Global, Xiteb, Altria Consulting, NEXT Technology, and Nagarro.',
     fullSummary:
-      'ConnectX brings IIT undergraduates directly onto engineering floors across Sri Lanka’s technology ecosystem—giving students firsthand exposure to production MLOps pipelines, enterprise software architecture, and AI product workflows.',
+      'ConnectX is an industry visit series taking IIT undergraduates onto engineering floors across Sri Lanka’s tech ecosystem for firsthand exposure to production MLOps pipelines, enterprise software architecture, and AI product workflows.',
     tags: ['Company Visits', 'Industry Bridge', '7 Partners'],
     highlights: [
       { label: 'Partner Companies', detail: 'PickMe, TIQRI, ADA Global, Xiteb, Altria Consulting, NEXT Technology, and Nagarro.' },
@@ -257,7 +257,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     shortDescription:
       'Inter-university AI/ML hackathon ("Build. Train. Deploy.") backed by structured preparation sessions and ML Academy hands-on workshops.',
     fullSummary:
-      'Built around the ethos "Build. Train. Deploy.", ModelX and Model X 2.0 unite university AI builders across Sri Lanka through guided ML Academy preparation workshops culminating in a competitive end-to-end model engineering hackathon.',
+      'ModelX is IEEE CIS of IIT’s premier all-island AI competition, bringing students together through mentorship and collaboration to turn ideas into socially impactful AI solutions while connecting academia and industry.',
     tags: ['Hackathon', 'ML Academy', 'Build · Train · Deploy'],
     highlights: [
       { label: 'Core Theme', detail: 'Build. Train. Deploy. — end-to-end applied machine learning pipelines.' },
