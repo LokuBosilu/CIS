@@ -6,7 +6,7 @@ import { CommentsSection } from './components/CommentsSection';
 import { ContactSection } from './components/ContactSection';
 import { GallerySection } from './components/GallerySection';
 import { HeroDrawer } from './components/HeroDrawer';
-import { HeroHeader } from './components/HeroHeader';
+import { FloatingNavPill, HeroBrandHeader } from './components/HeroHeader';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SiteFooter } from './components/SiteFooter';
 import { TeamView } from './components/TeamView';
@@ -142,11 +142,17 @@ export default function App() {
 
       const doScroll = () => {
         setActiveNav(id);
+        if (id === 'overview') {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+          return;
+        }
         const target = document.getElementById(id);
         if (target) {
-          target.scrollIntoView({
+          const pillHeaderOffset = 72;
+          const targetTop = target.getBoundingClientRect().top + window.scrollY - pillHeaderOffset;
+          window.scrollTo({
+            top: Math.max(0, targetTop),
             behavior: reducedMotion ? 'auto' : 'smooth',
-            block: 'start',
           });
         } else {
           window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -175,7 +181,7 @@ export default function App() {
       data-hero-state={assemblyState}
       data-lens="neural"
       data-view={showTeamView ? 'team' : 'orbital'}
-      className="relative min-h-dvh w-full overflow-x-hidden bg-[#F6FAFD] text-[#03253E]"
+      className="relative min-h-dvh w-full bg-[#F6FAFD] text-[#03253E]"
     >
       {/* Initial 2-second loading overlay before inward assembly */}
       {isBooting && (
@@ -216,6 +222,14 @@ export default function App() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_78%_72%_at_50%_40%,transparent_34%,rgba(246,250,253,0.68)_84%,#F6FAFD_100%)]" />
       </div>
 
+      {/* Top-Right Pinned Navigation Pill Group (hidden during loading preloader) */}
+      {!isBooting && (
+        <FloatingNavPill
+          activeSection={showTeamView ? 'team' : activeNav}
+          onSelectSection={scrollToSection}
+        />
+      )}
+
       {/* Dedicated Team View (separate from the main vertical content flow) */}
       {showTeamView ? (
         <TeamView
@@ -225,7 +239,7 @@ export default function App() {
       ) : (
         <>
           <main className="relative z-10 w-full">
-            {/* HERO SECTION (100% preserved layout, top navbar, 3D artifact, headline, subheader & CTAs) */}
+            {/* HERO SECTION (100% preserved layout, top logo header, 3D artifact, headline, subheader & CTAs) */}
             <section
               id="overview"
               className="relative min-h-dvh lg:h-dvh w-full overflow-x-hidden lg:overflow-hidden hero-canvas-backdrop flex flex-col justify-between"
@@ -261,12 +275,15 @@ export default function App() {
               onAssemblyComplete={handleAssemblyComplete}
             />
 
-            {/* Zones 1 & 2: Top Navigation Bar */}
-            <HeroHeader
-              activeSection={activeNav}
-              onSelectSection={scrollToSection}
-              onResetHero={handleResetOverview}
-            />
+            {/* Zone 1 (Top-Left Header Brand): Scrolls naturally with hero */}
+            {!isBooting ? (
+              <HeroBrandHeader onResetHero={handleResetOverview} />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none h-[88px] sm:h-[128px] lg:h-[140px] shrink-0"
+              />
+            )}
 
             {/* Upper-Center Focal Spacer keeping Zone 3 100% unobstructed */}
             <div

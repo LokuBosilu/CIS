@@ -16,7 +16,6 @@
     background-color: #f6fafd;
     color: #03253e;
     font-family: var(--font-sans);
-    overflow-x: hidden;
   }
 }
 
@@ -77,6 +76,25 @@
   animation-play-state: paused;
 }
 
+@keyframes team-fade-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.team-reveal {
+  animation: team-fade-rise 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.team-card-enter {
+  animation: team-fade-rise 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -86,6 +104,20 @@
   .marquee-track-ltr {
     animation: none !important;
     transform: translate3d(0, 0, 0) !important;
+  }
+
+  .team-reveal,
+  .team-card-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .team-card-surface,
+  .team-card-surface:hover,
+  .team-card-media,
+  .group:hover .team-card-media {
+    transform: none !important;
   }
 
   *,

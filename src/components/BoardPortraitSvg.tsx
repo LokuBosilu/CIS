@@ -21,9 +21,10 @@ export const BoardPortraitSvg: React.FC<BoardPortraitSvgProps> = ({
   return (
     <svg
       viewBox="0 0 240 260"
+      preserveAspectRatio="xMidYMid slice"
       role="img"
       aria-label={name}
-      className="w-full h-full object-cover select-none"
+      className="h-full w-full select-none"
     >
       <defs>
         <linearGradient id={`bg-grad-${variant}`} x1="0" y1="0" x2="1" y2="1">

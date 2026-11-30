@@ -1,7 +1,7 @@
-import aboutChapterImg from '../assets/images/about_chapter_lab_1795935561012.jpg';
-import prestigeWorkshopImg from '../assets/images/project_prestige_workshop_1795935561851.jpg';
-import connectxVisitImg from '../assets/images/project_connectx_visit_1795935561585.jpg';
-
+const ABOUT_CHAPTER_PHOTO_URL = '/assets/aistudio/CIS_75cd3782.jpeg';
+const PRESTIGE_VOL1_PHOTO_URL = '/assets/aistudio/vol_1_59c91b1c.jpeg';
+const PRESTIGE_VOL2_PHOTO_URL = '/assets/aistudio/vol_2_115ce5dd.jpeg';
+const CONNECTX_PHOTO_URL = '/assets/aistudio/WhatsApp_Image_2026-11-29_at_12.51.39_d1c2b9df.jpeg';
 const BOTWARS_PHOTO_URL = '/assets/aistudio/botwars-192_080a5ae2.jpg';
 const MODELX_PHOTO_URL = '/assets/aistudio/Model_x_2e202e50.jpg';
 const MODELX_V2_PHOTO_URL = '/assets/aistudio/127_aafac03f.jpg';
@@ -102,9 +102,9 @@ export const CHAPTER_MILESTONES: Milestone[] = [
 ];
 
 export const ABOUT_CHAPTER_DATA = {
-  image: aboutChapterImg,
+  image: ABOUT_CHAPTER_PHOTO_URL,
   imageAlt:
-    'Informatics Institute of Technology computing undergraduates collaborating in the chapter innovation lab',
+    'IEEE CIS Student Branch Chapter at IIT team at The Inception ceremony in Colombo',
   eyebrow: 'IEEE Region 10 · Sri Lanka Section · CIS11',
   title: 'IEEE Computational Intelligence Society Student Branch Chapter at IIT',
   paragraphs: [
@@ -136,8 +136,8 @@ export const GALLERY_ITEMS: GalleryCardItem[] = [
     title: 'PRESTIGE Volume 1',
     edition: '2025 · Workshops & Meetups',
     caption: 'AI/ML technical upskilling sessions and career readiness dialogues for IIT undergraduates.',
-    image: prestigeWorkshopImg,
-    imageAlt: 'Speaker presenting AI engineering concepts during PRESTIGE Volume 1 workshop',
+    image: PRESTIGE_VOL1_PHOTO_URL,
+    imageAlt: 'Industry panelists speaking to IIT students during the PRESTIGE Volume 1 forum',
   },
   {
     id: 'prestige-v2',
@@ -145,8 +145,8 @@ export const GALLERY_ITEMS: GalleryCardItem[] = [
     title: 'PRESTIGE Volume 2',
     edition: '2026 · AI Governance Forum',
     caption: 'Deep dives on algorithmic bias, privacy, deepfakes, prompt injection, and ISO/IEC 42001.',
-    image: aboutChapterImg,
-    imageAlt: 'Students collaborating on responsible AI and ISO/IEC 42001 governance tracks at PRESTIGE Vol 2',
+    image: PRESTIGE_VOL2_PHOTO_URL,
+    imageAlt: 'IIT undergraduates engaged during the PRESTIGE Volume 2 AI governance workshop',
   },
   {
     id: 'connectx',
@@ -154,8 +154,8 @@ export const GALLERY_ITEMS: GalleryCardItem[] = [
     title: 'ConnectX Industry Visits',
     edition: 'PickMe · TIQRI · ADA Global · Xiteb · Altria · NEXT · Nagarro',
     caption: 'On-site engineering tours bridging campus AI theory with Colombo production software teams.',
-    image: connectxVisitImg,
-    imageAlt: 'IIT students conversing with software architects during a ConnectX company visit',
+    image: CONNECTX_PHOTO_URL,
+    imageAlt: 'IEEE CIS IIT students and engineering hosts during the ConnectX company visit at NEXT Technology',
   },
   {
     id: 'botwars-2026',
@@ -213,8 +213,8 @@ export const PROJECTS_LIST: ProjectItem[] = [
       { label: 'Volume 2 (2026)', detail: 'Governance forum on bias, privacy, deepfakes, prompt injection & ISO/IEC 42001.' },
       { label: 'Format', detail: 'Multi-session workshops, technical panels, and hands-on engineering guides.' },
     ],
-    image: prestigeWorkshopImg,
-    imageAlt: 'PRESTIGE AI and Machine Learning forum session at IIT Colombo',
+    image: PRESTIGE_VOL1_PHOTO_URL,
+    imageAlt: 'PRESTIGE Volume 1 panel discussion hosted by IEEE CIS IIT',
   },
   {
     id: 'connectx',
@@ -230,8 +230,8 @@ export const PROJECTS_LIST: ProjectItem[] = [
       { label: 'Focus Areas', detail: 'Production AI systems, engineering culture tours, and practitioner Q&A.' },
       { label: 'Student Impact', detail: 'Direct mentorship bridging undergraduate coursework with Sri Lankan tech careers.' },
     ],
-    image: connectxVisitImg,
-    imageAlt: 'ConnectX student delegation visiting a Colombo technology company',
+    image: CONNECTX_PHOTO_URL,
+    imageAlt: 'ConnectX student delegation visiting NEXT Technology in Colombo',
   },
   {
     id: 'botwars',
@@ -315,19 +315,150 @@ export const INITIAL_COMMENTS: CommunityComment[] = [
   },
 ];
 
+export type TeamGroupId = 'exco' | 'standingCommittee';
+
 export interface BoardMember {
   id: string;
+  group: TeamGroupId;
+  position: string;
   name: string;
+  image: string | null;
+  email?: string;
+  linkedin?: string;
   variant: 0 | 1 | 2 | 3 | 4 | 5;
 }
 
+export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
+  exco: [
+    {
+      id: 'm1',
+      group: 'exco',
+      position: 'CHAIR PERSON',
+      name: 'Sulakna Paulus',
+      image: '/assets/aistudio/Sulakna_3a8912b9.jpeg',
+      email: 'jayani.20250666@iit.ac.lk',
+      variant: 0,
+    },
+    {
+      id: 'm2',
+      group: 'exco',
+      position: 'VICE CHAIR PERSON',
+      name: 'Nethuka Gamaarachchige',
+      image: '/assets/aistudio/Nethuka_905bae7c.jpeg',
+      variant: 1,
+    },
+    {
+      id: 'm3',
+      group: 'exco',
+      position: 'SECRETARY',
+      name: 'Lishanthini Sivakumar',
+      image: '/assets/aistudio/Lishanthini_61e22d8d.jpeg',
+      variant: 2,
+    },
+    {
+      id: 'm4',
+      group: 'exco',
+      position: 'TREASURER',
+      name: 'Sivananthi Anbalagan',
+      image: '/assets/aistudio/Sivananthi_a3fe9169.jpeg',
+      variant: 4,
+    },
+    {
+      id: 'm5',
+      group: 'exco',
+      position: 'WEB MASTER',
+      name: 'Bosilu Jayasuriya',
+      image: '/assets/aistudio/Bosilu_532e4c5a.jpeg',
+      variant: 3,
+    },
+  ],
+  standingCommittee: [
+    {
+      id: 'm6',
+      group: 'standingCommittee',
+      position: 'DELEGATE HANDLING LEAD',
+      name: 'Ragavika Jeganathan',
+      image: '/assets/aistudio/Ragavika_1214f38f.jpeg',
+      variant: 0,
+    },
+    {
+      id: 'm7',
+      group: 'standingCommittee',
+      position: 'DELEGATE HANDLING LEAD',
+      name: 'Krishanika Kathiresan',
+      image: '/assets/aistudio/Krishanika_a3cb53c4.jpeg',
+      variant: 2,
+    },
+    {
+      id: 'm8',
+      group: 'standingCommittee',
+      position: 'INDUSTRY OUTREACH LEAD',
+      name: 'Vashika Maheswaran',
+      image: '/assets/aistudio/Vashika_e550dc4e.jpeg',
+      variant: 4,
+    },
+    {
+      id: 'm9',
+      group: 'standingCommittee',
+      position: 'INDUSTRY OUTREACH LEAD',
+      name: 'Nathania Sofalas',
+      image: '/assets/aistudio/Nathania_67fb4602.jpeg',
+      variant: 0,
+    },
+    {
+      id: 'm10',
+      group: 'standingCommittee',
+      position: 'PROGRAMME LEAD',
+      name: 'Anajan Arulrasa',
+      image: '/assets/aistudio/Anajan_e8ef6f9f.jpeg',
+      variant: 5,
+    },
+    {
+      id: 'm11',
+      group: 'standingCommittee',
+      position: 'LOGISTICS LEAD',
+      name: 'Omar Thameem',
+      image: '/assets/aistudio/Omar_c023ba46.jpeg',
+      variant: 1,
+    },
+    {
+      id: 'm12',
+      group: 'standingCommittee',
+      position: 'MEMBERSHIP DEVELOPMENT LEAD',
+      name: 'Lakna Dasuni',
+      image: null,
+      variant: 2,
+    },
+    {
+      id: 'm13',
+      group: 'standingCommittee',
+      position: 'DESIGN LEAD',
+      name: 'Geemeth Suraweera',
+      image: '/assets/aistudio/Geemeth_8b29c27e.jpeg',
+      variant: 3,
+    },
+    {
+      id: 'm14',
+      group: 'standingCommittee',
+      position: 'PUBLIC VISIBILITY LEAD',
+      name: 'Karthiganesan Sakthitharan',
+      image: null,
+      variant: 5,
+    },
+    {
+      id: 'm15',
+      group: 'standingCommittee',
+      position: 'SECRETARIAL LEAD',
+      name: 'Dhineli Siriwardhana',
+      image: '/assets/aistudio/Dhineli_0085c6d6.jpeg',
+      variant: 4,
+    },
+  ],
+};
+
 export const TEAM_BOARD_MEMBERS: BoardMember[] = [
-  { id: 'm1', name: 'Sulakna Paulus', variant: 0 },
-  { id: 'm2', name: 'Senura Perera', variant: 1 },
-  { id: 'm3', name: 'Kavindi Jayasinghe', variant: 2 },
-  { id: 'm4', name: 'Ravindu Wickramasinghe', variant: 3 },
-  { id: 'm5', name: 'Amaya Senanayake', variant: 4 },
-  { id: 'm6', name: 'Tharindu Bandara', variant: 5 },
+  ...TEAM_COMMITTEES.exco,
+  ...TEAM_COMMITTEES.standingCommittee,
 ];
 
 export const CONTACT_DETAILS = {
@@ -462,10 +593,10 @@ export const DRAWER_CONTENT: Record<DrawerSectionId, DrawerContent> = {
   team: {
     eyebrow: 'Executive Board',
     title: 'Chapter Leadership',
-    summary: 'Student board leading IEEE CIS IIT Colombo (CIS11).',
+    summary: 'Student executive board leading IEEE CIS IIT Colombo (CIS11).',
     items: TEAM_BOARD_MEMBERS.map((member) => ({
       heading: member.name,
-      body: 'IEEE CIS Student Branch Chapter Executive Board',
+      body: member.position,
     })),
   },
   programmes: {

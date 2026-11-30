@@ -15,7 +15,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <footer className="relative z-10 w-full px-5 sm:px-8 lg:px-10 py-10 border-t border-[#DCEAF4] bg-transparent">
+    <footer className="relative z-10 w-full px-5 sm:px-8 lg:px-10 py-10 border-t border-[#DCEAF4] bg-transparent text-[#03253E]">
       <div className="mx-auto max-w-[1440px]">
         {/* Top Footer Bar: Left Wordmark, Center Links, Right Social Icons */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -32,7 +32,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
               src="/assets/aistudio/CIS_LOGO_COLORED__1_-removebg-preview_40375b8d.png"
               alt="IEEE CIS Student Branch Chapter at IIT"
               referrerPolicy="no-referrer"
-              className="h-11 w-auto object-contain"
+              className="h-16 sm:h-20 lg:h-24 w-auto max-w-[260px] sm:max-w-[340px] lg:max-w-[380px] object-contain"
             />
           </a>
 

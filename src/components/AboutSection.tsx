@@ -13,7 +13,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenTeam }) => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative z-10 w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 border-t border-[#DCEAF4]"
+      className="relative z-10 w-full scroll-mt-20 sm:scroll-mt-24 px-5 sm:px-8 lg:px-10 py-16 sm:py-24 border-t border-[#DCEAF4]"
     >
       <div className="mx-auto max-w-[1440px]">
         {/* Section Heading */}
@@ -37,8 +37,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenTeam }) => {
         {/* Wireframe 2-Column Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Left Column: Media Frame */}
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="relative flex-1 min-h-[260px] sm:min-h-[320px] rounded-xl border border-[#DCEAF4] bg-white/90 overflow-hidden shadow-xs">
+          <div className="lg:col-span-5 flex flex-col justify-center">
+            <div className="relative w-full aspect-[3/2] rounded-xl border border-[#DCEAF4] bg-white/90 overflow-hidden shadow-xs">
               {!imgFailed ? (
                 <img
                   src={ABOUT_CHAPTER_DATA.image}
