@@ -426,7 +426,7 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       group: 'standingCommittee',
       position: 'MEMBERSHIP DEVELOPMENT LEAD',
       name: 'Lakna Dasuni',
-      image: null,
+      image: '/assets/aistudio/Lakna_c1ebc8fb.jpg',
       variant: 2,
     },
     {
@@ -442,7 +442,7 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       group: 'standingCommittee',
       position: 'PUBLIC VISIBILITY LEAD',
       name: 'Karthiganesan Sakthitharan',
-      image: null,
+      image: '/assets/aistudio/Karthiganesan_bee68d52.jpeg',
       variant: 5,
     },
     {
@@ -488,11 +488,6 @@ export const CONTACT_DETAILS = {
       label: 'IEEE Sri Lanka',
       sublabel: 'ieee.lk',
       href: 'https://ieee.lk',
-    },
-    {
-      label: 'IEEE vTools',
-      sublabel: 'events.vtools.ieee.org',
-      href: 'https://events.vtools.ieee.org',
     },
     {
       label: 'IIT IEEE SB',

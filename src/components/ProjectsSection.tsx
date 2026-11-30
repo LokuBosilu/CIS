@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowRight, X } from 'lucide-react';
 import { PROJECTS_LIST, ProjectItem } from '../data/chapterContent';
 
@@ -9,11 +10,37 @@ export const ProjectsSection: React.FC = () => {
 
   useEffect(() => {
     if (!selectedProject) return;
+
+    const rootEl = document.documentElement;
+    const bodyEl = document.body;
+    const prevRootOverflow = rootEl.style.overflow;
+    const prevBodyOverflow = bodyEl.style.overflow;
+    const prevBodyPaddingRight = bodyEl.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - rootEl.clientWidth;
+
+    rootEl.style.overflow = 'hidden';
+    bodyEl.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      bodyEl.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const winWithLenis = window as Window & {
+      lenis?: { stop?: () => void; start?: () => void };
+    };
+    winWithLenis.lenis?.stop?.();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      rootEl.style.overflow = prevRootOverflow;
+      bodyEl.style.overflow = prevBodyOverflow;
+      bodyEl.style.paddingRight = prevBodyPaddingRight;
+      winWithLenis.lenis?.start?.();
+    };
   }, [selectedProject]);
 
   const visibleProjects = showAll ? PROJECTS_LIST : PROJECTS_LIST.slice(0, 3);
@@ -135,93 +162,98 @@ export const ProjectsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Project Detail Dialog */}
-      {selectedProject && (
-        <div
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedProject(null);
-          }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#02263F]/25"
-        >
+      {/* Project Detail Dialog Portaled to document.body above nav pill */}
+      {selectedProject &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-            className="w-full max-w-xl max-h-[88dvh] overflow-y-auto rounded-2xl border border-[#DCEAF4] bg-[#F6FAFD] shadow-2xl p-6 sm:p-7 text-[#03253E]"
+            data-testid="project-detail-overlay"
+            role="presentation"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedProject(null);
+            }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#02263F]/30 backdrop-blur-[2px] overscroll-contain"
           >
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#DCEAF4]">
-              <div>
-                <p className="text-xs font-semibold text-[#0277BD]">
-                  {selectedProject.edition}
-                </p>
-                <h3
-                  id="project-modal-title"
-                  className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#03253E]"
+            <div
+              data-testid="project-detail-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              className="relative w-full max-w-xl max-h-[88dvh] overflow-y-auto overscroll-contain rounded-2xl border border-[#DCEAF4] bg-[#F6FAFD] shadow-2xl p-6 sm:p-7 text-[#03253E]"
+            >
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#DCEAF4]">
+                <div>
+                  <p className="text-xs font-semibold text-[#0277BD]">
+                    {selectedProject.edition}
+                  </p>
+                  <h3
+                    id="project-modal-title"
+                    className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#03253E]"
+                  >
+                    {selectedProject.title}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#DCEAF4] bg-white text-[#1E3A52] hover:text-[#03395E] hover:border-[#009FE3] transition-colors shrink-0 cursor-pointer"
                 >
-                  {selectedProject.title}
-                </h3>
+                  <X className="w-4 h-4" />
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close project details"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#DCEAF4] bg-white text-[#1E3A52] hover:text-[#03395E] hover:border-[#009FE3] transition-colors shrink-0 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+              <div className="mt-4 aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#DCEAF4] bg-[#EBF4FA]">
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.imageAlt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
 
-            <div className="mt-4 aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#DCEAF4] bg-[#EBF4FA]">
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.imageAlt}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
+              <p className="mt-4 text-sm leading-relaxed text-[#1E3A52]">
+                {selectedProject.fullSummary}
+              </p>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#1E3A52]">
-              {selectedProject.fullSummary}
-            </p>
-
-            <div className="mt-5 divide-y divide-[#DCEAF4] border-y border-[#DCEAF4]">
-              {selectedProject.highlights.map((item) => (
-                <div key={item.label} className="py-3">
-                  <h4 className="font-display text-xs font-semibold text-[#03395E]">
-                    {item.label}
-                  </h4>
-                  <p className="mt-0.5 text-[13px] leading-relaxed text-[#1E3A52]">
-                    {item.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {selectedProject.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2.5 py-0.5 rounded-full border border-[#DCEAF4] bg-[#EBF4FA] text-[11px] font-medium text-[#0277BD]"
-                  >
-                    {tag}
-                  </span>
+              <div className="mt-5 divide-y divide-[#DCEAF4] border-y border-[#DCEAF4]">
+                {selectedProject.highlights.map((item) => (
+                  <div key={item.label} className="py-3">
+                    <h4 className="font-display text-xs font-semibold text-[#03395E]">
+                      {item.label}
+                    </h4>
+                    <p className="mt-0.5 text-[13px] leading-relaxed text-[#1E3A52]">
+                      {item.detail}
+                    </p>
+                  </div>
                 ))}
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="px-4 py-2 rounded-lg bg-[#03395E] text-white text-xs sm:text-sm font-semibold hover:bg-[#02263F] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                Close
-              </button>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedProject.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 rounded-full border border-[#DCEAF4] bg-[#EBF4FA] text-[11px] font-medium text-[#0277BD]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  className="px-4 py-2 rounded-lg bg-[#03395E] text-white text-xs sm:text-sm font-semibold hover:bg-[#02263F] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Close
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
