@@ -43,14 +43,18 @@ export const ProjectsSection: React.FC = () => {
           </span>
         </div>
 
-        {/* 3-Column Card Grid matching wireframe */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Centered Responsive Project Cards (1/2/3 columns with centered trailing rows) */}
+        <div
+          data-testid="projects-cards-container"
+          className="flex flex-wrap justify-center gap-6"
+        >
           {visibleProjects.map((project) => {
             const hasFailed = failedImages[project.id];
             return (
               <article
                 key={project.id}
-                className="flex flex-col rounded-xl border border-[#DCEAF4] bg-white/95 overflow-hidden shadow-xs transition-colors hover:border-[#009FE3]"
+                data-testid={`project-card-${project.id}`}
+                className="w-full md:w-[calc((100%-1.5rem-1px)/2)] lg:w-[calc((100%-3rem-1px)/3)] flex flex-col rounded-xl border border-[#DCEAF4] bg-white/95 overflow-hidden shadow-xs transition-colors hover:border-[#009FE3]"
               >
                 {/* Top Media Frame */}
                 <div className="relative aspect-[16/10] w-full bg-[#EBF4FA] overflow-hidden border-b border-[#DCEAF4]">
