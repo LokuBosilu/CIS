@@ -23,6 +23,43 @@
   background: transparent;
 }
 
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-section-tablet {
+    height: auto !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+  }
+
+  .hero-ring-tablet {
+    top: 274px !important;
+    width: 370px !important;
+    height: 370px !important;
+  }
+
+  .hero-spacer-tablet {
+    flex: 0 0 auto !important;
+    height: 355px !important;
+    min-height: 355px !important;
+  }
+
+  .hero-copy-tablet {
+    padding-bottom: 1.75rem !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1024px) {
+  .hero-ring-tablet {
+    top: 312px !important;
+    width: 410px !important;
+    height: 410px !important;
+  }
+
+  .hero-spacer-tablet {
+    height: 355px !important;
+    min-height: 355px !important;
+  }
+}
+
 @keyframes hero-boot-fill {
   0% {
     transform: scaleX(0.08);

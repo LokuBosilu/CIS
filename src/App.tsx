@@ -242,12 +242,12 @@ export default function App() {
             {/* HERO SECTION (100% preserved layout, top logo header, 3D artifact, headline, subheader & CTAs) */}
             <section
               id="overview"
-              className="relative min-h-dvh lg:h-dvh w-full overflow-x-hidden lg:overflow-hidden hero-canvas-backdrop flex flex-col justify-between"
+              className="hero-section-tablet relative min-h-dvh lg:h-dvh w-full overflow-x-hidden lg:overflow-hidden hero-canvas-backdrop flex flex-col justify-between"
             >
             {/* Subtle architectural focal guide ring for Zone 3 (Hero Visual) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[24%] sm:top-[35%] lg:top-[37%] -translate-x-1/2 -translate-y-1/2 z-0 w-[300px] h-[300px] sm:w-[490px] sm:h-[490px] lg:w-[575px] lg:h-[575px] rounded-full border border-dashed border-[#DCEAF4]"
+              className="hero-ring-tablet pointer-events-none absolute left-1/2 top-[24%] sm:top-[35%] md:top-[40%] lg:top-[37%] -translate-x-1/2 -translate-y-1/2 z-0 w-[300px] h-[300px] sm:w-[490px] sm:h-[490px] lg:w-[575px] lg:h-[575px] rounded-full border border-dashed border-[#DCEAF4]"
             />
 
             {/* Zone 4: Decorative vertical dashed structural guides matching wireframe */}
@@ -288,11 +288,11 @@ export default function App() {
             {/* Upper-Center Focal Spacer keeping Zone 3 100% unobstructed */}
             <div
               aria-hidden="true"
-              className="pointer-events-none flex-1 min-h-[260px] sm:min-h-[350px] lg:min-h-[410px]"
+              className="hero-spacer-tablet pointer-events-none flex-1 min-h-[260px] sm:min-h-[350px] md:min-h-[300px] lg:min-h-[410px]"
             />
 
             {/* Lower Hero Composition: Zones 6, 8, 9, 10 */}
-            <div className="relative z-20 pointer-events-none w-full px-5 sm:px-8 lg:px-10 pb-5 sm:pb-7">
+            <div className="hero-copy-tablet relative z-20 pointer-events-none w-full px-5 sm:px-8 lg:px-10 pb-5 sm:pb-7 md:pb-10 lg:pb-7">
               <div className="mx-auto max-w-[1440px]">
                 {/* Zone 6: Full-Width Display Headline */}
                 <div className="mb-3 sm:mb-4">

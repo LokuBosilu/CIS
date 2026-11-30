@@ -576,6 +576,11 @@ export const BrainArtifactCanvas: React.FC<BrainArtifactCanvasProps> = ({
     canvas.addEventListener('webglcontextlost', handleContextLost);
     canvas.addEventListener('webglcontextrestored', handleContextRestored);
     window.addEventListener('resize', updateViewportLayout);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => updateViewportLayout())
+        : null;
+    resizeObserver?.observe(container);
 
     // Animation loop with software WebGL pacing
     let frameId = 0;
@@ -689,9 +694,26 @@ export const BrainArtifactCanvas: React.FC<BrainArtifactCanvasProps> = ({
       const w = container?.clientWidth || window.innerWidth;
       const h = container?.clientHeight || window.innerHeight;
       const isCompact = w < 768;
+      const isTablet = w >= 768 && w <= 1024;
       const targetCamZ = isCompact ? 7.2 : 6.7;
-      const targetY = isCompact ? 1.28 : h < 820 ? 0.56 : 0.64;
-      const baseScale = isCompact ? 0.60 : h < 820 ? 0.88 : 1.02;
+      const targetY = isCompact
+        ? 1.28
+        : isTablet
+        ? w >= 1024
+          ? 0.36
+          : 0.62
+        : h < 820
+        ? 0.56
+        : 0.64;
+      const baseScale = isCompact
+        ? 0.60
+        : isTablet
+        ? w >= 1024
+          ? 0.84
+          : 0.78
+        : h < 820
+        ? 0.88
+        : 1.02;
       const targetScale = baseScale * (1.0 + (isReduced ? 0 : hoverBlend * 0.045));
 
       currentCamZ = THREE.MathUtils.damp(currentCamZ, targetCamZ, 5.0, dt);
@@ -732,6 +754,7 @@ export const BrainArtifactCanvas: React.FC<BrainArtifactCanvasProps> = ({
       canvas.removeEventListener('webglcontextlost', handleContextLost);
       canvas.removeEventListener('webglcontextrestored', handleContextRestored);
       window.removeEventListener('resize', updateViewportLayout);
+      resizeObserver?.disconnect();
 
       pointsGeometry.dispose();
       pointsMaterial.dispose();

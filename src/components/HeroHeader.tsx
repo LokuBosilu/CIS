@@ -24,7 +24,7 @@ export const HeroBrandHeader: React.FC<HeroBrandHeaderProps> = ({
             src="/assets/aistudio/CIS_LOGO_COLORED__1_-removebg-preview_40375b8d.png"
             alt="Informatics Institute of Technology IEEE Student Branch — A Student Chapter of the IEEE Computational Intelligence Society"
             referrerPolicy="no-referrer"
-            className="w-auto h-16 sm:h-24 lg:h-[108px] max-w-[calc(100vw-96px)] sm:max-w-[440px] lg:max-w-[520px] object-contain transition-transform duration-200 group-hover:scale-[1.015]"
+            className="w-auto h-16 sm:h-24 md:h-[74px] lg:h-[108px] max-w-[calc(100vw-96px)] sm:max-w-[440px] md:max-w-[260px] lg:max-w-[520px] object-contain transition-transform duration-200 group-hover:scale-[1.015]"
           />
         </a>
       </div>
@@ -54,7 +54,7 @@ export const FloatingNavPill: React.FC<FloatingNavPillProps> = ({
         {/* Top-Right Pinned Curved Pill Container */}
         <nav
           aria-label="Hero chapter navigation"
-          className="pointer-events-auto hidden md:flex items-center gap-1 rounded-full border border-[#DCEAF4] bg-[#F6FAFD]/90 backdrop-blur-md px-2 py-1.5 shadow-sm shadow-[#03395E]/8"
+          className="pointer-events-auto hidden md:flex items-center gap-0.5 lg:gap-1 rounded-full border border-[#DCEAF4] bg-[#F6FAFD]/90 backdrop-blur-md px-1.5 lg:px-2 py-1 lg:py-1.5 shadow-sm shadow-[#03395E]/8"
         >
           {TOP_NAV_ITEMS.map((item) => {
             const isHeroDefault =
@@ -67,7 +67,7 @@ export const FloatingNavPill: React.FC<FloatingNavPillProps> = ({
                 type="button"
                 onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`px-3.5 lg:px-4 py-1.5 rounded-full text-[13px] lg:text-sm inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-[transform,box-shadow] duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3] ${
+                className={`px-2.5 lg:px-4 py-1 lg:py-1.5 rounded-full text-xs lg:text-sm inline-flex items-center gap-0.5 lg:gap-1 whitespace-nowrap shrink-0 transition-[transform,box-shadow] duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3] ${
                   isActive
                     ? 'bg-gradient-to-r from-[#0277BD] to-[#009FE3] text-white font-semibold shadow-xs'
                     : 'font-medium text-[#1E3A52] hover:text-[#0277BD] hover:bg-[#EBF4FA]/85'
@@ -76,7 +76,7 @@ export const FloatingNavPill: React.FC<FloatingNavPillProps> = ({
                 <span>{item.label}</span>
                 {item.isExternalView && (
                   <ArrowUpRight
-                    className={`w-3.5 h-3.5 shrink-0 ${
+                    className={`w-3 h-3 lg:w-3.5 lg:h-3.5 shrink-0 ${
                       isActive ? 'text-white' : 'text-[#009FE3]'
                     }`}
                     aria-hidden="true"
