@@ -49,12 +49,7 @@ export const ContactSection: React.FC = () => {
     setFeedback(null);
     setIsSubmitting(true);
 
-    const configuredEndpoint =
-      (
-        import.meta as {
-          env?: Record<string, string | undefined>;
-        }
-      ).env?.VITE_CONTACT_ENDPOINT ?? '';
+    const configuredEndpoint = (import.meta.env.VITE_CONTACT_ENDPOINT ?? '').trim();
 
     const result = await submitContactInquiry({
       input: { name, email, subject, message },

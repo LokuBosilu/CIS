@@ -100,6 +100,20 @@ export interface SubmitContactOptions {
   openMailto?: (href: string) => boolean;
 }
 
+export function isGoogleAppsScriptEndpoint(endpoint: string): boolean {
+  try {
+    const parsed = new URL(endpoint.trim());
+    return (
+      parsed.protocol === 'https:' &&
+      (parsed.hostname === 'script.google.com' ||
+        parsed.hostname === 'script.googleusercontent.com') &&
+      parsed.pathname.startsWith('/macros/')
+    );
+  } catch {
+    return false;
+  }
+}
+
 export async function submitContactInquiry({
   input,
   recipient = CONTACT_RECIPIENT_EMAIL,
@@ -124,16 +138,29 @@ export async function submitContactInquiry({
 
   if (trimmedEndpoint && fetchImpl) {
     try {
-      const response = await fetchImpl(trimmedEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
+      const useAppsScriptMode = isGoogleAppsScriptEndpoint(trimmedEndpoint);
+      const requestInit: RequestInit = useAppsScriptMode
+        ? {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8',
+            },
+            body: JSON.stringify(payload),
+          }
+        : {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          };
 
-      if (!response.ok) {
+      const response = await fetchImpl(trimmedEndpoint, requestInit);
+
+      const isAcceptedOpaque = useAppsScriptMode && response.type === 'opaque';
+      if (!response.ok && !isAcceptedOpaque) {
         throw new Error(`Request failed with status ${response.status}`);
       }
 

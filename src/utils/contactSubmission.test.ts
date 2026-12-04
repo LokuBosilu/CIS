@@ -5,6 +5,7 @@ import {
   buildContactBody,
   buildContactPayload,
   buildMailtoHref,
+  isGoogleAppsScriptEndpoint,
   submitContactInquiry,
   validateContactInput,
 } from './contactSubmission';
@@ -98,6 +99,64 @@ test('submitContactInquiry routes to configured endpoint and falls back to mailt
   assert.equal(fallbackResult.status, 'error');
   assert.equal(fallbackResult.delivery, 'mailto-fallback');
   assert.ok(fallbackHref.startsWith('mailto:ieeecis@iit.ac.lk?'));
+});
+
+test('submitContactInquiry handles Google Apps Script /exec with no-cors, text/plain, and opaque responses', async () => {
+  const gasUrl =
+    'https://script.google.com/macros/s/AKfycbz8TJRvrlc0uaylFAvU_bVF-4EiBKMXZVUUZvsMZaxdH2U_qg-ISTHuvlFSP_ai4x11/exec';
+  assert.equal(isGoogleAppsScriptEndpoint(gasUrl), true);
+  assert.equal(isGoogleAppsScriptEndpoint('https://example.test/contact'), false);
+
+  let capturedInit: RequestInit | undefined;
+  const opaqueResult = await submitContactInquiry({
+    input: {
+      name: 'Bosilu',
+      email: 'bosilu@iit.ac.lk',
+      subject: 'Apps Script Test',
+      message: 'Testing GAS submission',
+    },
+    endpoint: `  ${gasUrl}  `,
+    fetchImpl: (async (_url: string | URL | Request, init?: RequestInit) => {
+      capturedInit = init;
+      return {
+        type: 'opaque',
+        ok: false,
+        status: 0,
+      } as Response;
+    }) as typeof fetch,
+  });
+
+  assert.equal(opaqueResult.status, 'success');
+  assert.equal(opaqueResult.delivery, 'endpoint');
+  assert.equal(capturedInit?.mode, 'no-cors');
+  assert.deepEqual(capturedInit?.headers, {
+    'Content-Type': 'text/plain;charset=utf-8',
+  });
+  const parsedBody = JSON.parse(String(capturedInit?.body ?? '{}'));
+  assert.equal(parsedBody.to, 'ieeecis@iit.ac.lk');
+  assert.equal(parsedBody.name, 'Bosilu');
+
+  let fallbackTriggered = false;
+  const networkFailResult = await submitContactInquiry({
+    input: {
+      name: 'Bosilu',
+      email: 'bosilu@iit.ac.lk',
+      subject: 'Apps Script Test',
+      message: 'Testing GAS network failure',
+    },
+    endpoint: gasUrl,
+    fetchImpl: (async () => {
+      throw new TypeError('Failed to fetch');
+    }) as typeof fetch,
+    openMailto: () => {
+      fallbackTriggered = true;
+      return true;
+    },
+  });
+
+  assert.equal(networkFailResult.status, 'error');
+  assert.equal(networkFailResult.delivery, 'mailto-fallback');
+  assert.equal(fallbackTriggered, true);
 });
 
 test('submitContactInquiry uses mailto:ieeecis@iit.ac.lk directly when no endpoint is configured', async () => {
