@@ -1,5 +1,11 @@
 export function getSafeExternalUrl(rawValue: string | undefined): string {
-  const trimmed = (rawValue ?? '').trim();
+  let trimmed = (rawValue ?? '').trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    trimmed = trimmed.slice(1, -1).trim();
+  }
   if (!trimmed) return '';
 
   try {

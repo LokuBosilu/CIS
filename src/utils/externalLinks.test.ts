@@ -15,4 +15,8 @@ test('getSafeExternalUrl returns trimmed https/http URLs and rejects empty or un
     getSafeExternalUrl('https://docs.google.com/forms/d/e/1FAIpQLSdTest/viewform'),
     'https://docs.google.com/forms/d/e/1FAIpQLSdTest/viewform'
   );
+  assert.equal(
+    getSafeExternalUrl(' "https://forms.gle/gTU9rAbLiLJhyHig8" '),
+    'https://forms.gle/gTU9rAbLiLJhyHig8'
+  );
 });
