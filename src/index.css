@@ -113,23 +113,67 @@
   animation-play-state: paused;
 }
 
-@keyframes team-fade-rise {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+/* Strictly scoped shaded rise / come-up entrance for the Team section only */
+.team-section-scope .team-reveal-heading {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-.team-reveal {
-  animation: team-fade-rise 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.team-section-scope .team-reveal-heading[data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
-.team-card-enter {
-  animation: team-fade-rise 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.team-section-scope .team-card-reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.team-section-scope .team-card-reveal[data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+.team-section-scope .team-card-media-rise {
+  transform: translate3d(0, 10px, 0) scale(1.035);
+  filter: brightness(0.84);
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-section-scope .team-card-reveal[data-revealed='true'] .team-card-media-rise {
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: brightness(1);
+}
+
+.team-section-scope .team-card-shade-veil {
+  background: linear-gradient(
+    to top,
+    rgba(2, 25, 43, 0.9) 0%,
+    rgba(3, 57, 94, 0.56) 48%,
+    rgba(3, 57, 94, 0.16) 100%
+  );
+  opacity: 0.94;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-section-scope .team-card-reveal[data-revealed='true'] .team-card-shade-veil {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -143,11 +187,24 @@
     transform: translate3d(0, 0, 0) !important;
   }
 
-  .team-reveal,
-  .team-card-enter {
-    animation: none !important;
+  .team-section-scope .team-reveal-heading,
+  .team-section-scope .team-card-reveal {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .team-section-scope .team-card-media-rise {
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .team-section-scope .team-card-shade-veil {
+    opacity: 0 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .team-card-surface,

@@ -1,30 +1,39 @@
-export const TEAM_CARD_STAGGER_MS = 52;
-export const TEAM_HEADER_DELAY_MS = 0;
-export const TEAM_EXCO_HEADING_DELAY_MS = 90;
-export const TEAM_EXCO_BASE_DELAY_MS = 140;
-export const TEAM_STANDING_HEADING_DELAY_MS = 320;
-export const TEAM_STANDING_BASE_DELAY_MS = 370;
-export const TEAM_MAX_CARD_DELAY_MS = 760;
+export const TEAM_REVEAL_DURATION_MS = 600;
+export const TEAM_CARD_STAGGER_MS = 65;
+export const TEAM_MAX_BATCH_STAGGER_MS = 260;
+export const TEAM_SHADE_SETTLE_OFFSET_MS = 45;
 
-export function getGroupHeadingDelayMs(
-  groupId: 'exco' | 'standing-committee',
+export const TEAM_OBSERVER_OPTIONS: IntersectionObserverInit = {
+  threshold: 0.12,
+  rootMargin: '0px 0px -32px 0px',
+};
+
+export function getRevealStaggerDelayMs(
+  batchIndex: number,
   reducedMotion = false
 ): number {
-  if (reducedMotion) return 0;
-  return groupId === 'exco'
-    ? TEAM_EXCO_HEADING_DELAY_MS
-    : TEAM_STANDING_HEADING_DELAY_MS;
+  if (reducedMotion || batchIndex <= 0) return 0;
+  return Math.min(batchIndex * TEAM_CARD_STAGGER_MS, TEAM_MAX_BATCH_STAGGER_MS);
 }
 
-export function getCardEntranceDelayMs(
-  groupId: 'exco' | 'standing-committee',
-  index: number,
+export function getShadeOverlayDelayMs(
+  cardDelayMs: number,
   reducedMotion = false
 ): number {
-  if (reducedMotion || index < 0) return 0;
-  const baseDelay =
-    groupId === 'exco'
-      ? TEAM_EXCO_BASE_DELAY_MS
-      : TEAM_STANDING_BASE_DELAY_MS;
-  return Math.min(baseDelay + index * TEAM_CARD_STAGGER_MS, TEAM_MAX_CARD_DELAY_MS);
+  if (reducedMotion || cardDelayMs < 0) return 0;
+  return cardDelayMs + TEAM_SHADE_SETTLE_OFFSET_MS;
+}
+
+export interface IntersectingCardEntry {
+  index: number;
+  isIntersecting: boolean;
+}
+
+export function sortIntersectingIndices(
+  entries: IntersectingCardEntry[]
+): number[] {
+  return entries
+    .filter((entry) => entry.isIntersecting && entry.index >= 0)
+    .map((entry) => entry.index)
+    .sort((a, b) => a - b);
 }

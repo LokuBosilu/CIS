@@ -1,31 +1,42 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  getCardEntranceDelayMs,
-  getGroupHeadingDelayMs,
-  TEAM_MAX_CARD_DELAY_MS,
+  getRevealStaggerDelayMs,
+  getShadeOverlayDelayMs,
+  sortIntersectingIndices,
+  TEAM_CARD_STAGGER_MS,
+  TEAM_MAX_BATCH_STAGGER_MS,
+  TEAM_SHADE_SETTLE_OFFSET_MS,
 } from './teamAnimation';
 
-test('standing committee heading enters after exco heading', () => {
-  const excoHeading = getGroupHeadingDelayMs('exco');
-  const standingHeading = getGroupHeadingDelayMs('standing-committee');
-  assert.ok(excoHeading < standingHeading);
+test('batch stagger increments cleanly and caps at max batch stagger delay', () => {
+  assert.equal(getRevealStaggerDelayMs(0), 0);
+  assert.equal(getRevealStaggerDelayMs(1), TEAM_CARD_STAGGER_MS);
+  assert.equal(getRevealStaggerDelayMs(2), TEAM_CARD_STAGGER_MS * 2);
+  assert.equal(getRevealStaggerDelayMs(10), TEAM_MAX_BATCH_STAGGER_MS);
+  assert.equal(getRevealStaggerDelayMs(-1), 0);
 });
 
-test('cards stagger in ~45-60ms increments and cap at max settle delay', () => {
-  const d0 = getCardEntranceDelayMs('exco', 0);
-  const d1 = getCardEntranceDelayMs('exco', 1);
-  const step = d1 - d0;
-  assert.ok(step >= 45 && step <= 60, `Expected 45-60ms step, got ${step}`);
-
-  const standingFirst = getCardEntranceDelayMs('standing-committee', 0);
-  const standingLast = getCardEntranceDelayMs('standing-committee', 9);
-  assert.ok(standingFirst > d1);
-  assert.equal(standingLast, TEAM_MAX_CARD_DELAY_MS);
+test('shade overlay delay trails card entrance slightly for smooth settle', () => {
+  assert.equal(getShadeOverlayDelayMs(0), TEAM_SHADE_SETTLE_OFFSET_MS);
+  assert.equal(
+    getShadeOverlayDelayMs(130),
+    130 + TEAM_SHADE_SETTLE_OFFSET_MS
+  );
 });
 
-test('reduced motion clears all heading and card delays immediately', () => {
-  assert.equal(getGroupHeadingDelayMs('exco', true), 0);
-  assert.equal(getGroupHeadingDelayMs('standing-committee', true), 0);
-  assert.equal(getCardEntranceDelayMs('standing-committee', 5, true), 0);
+test('reduced motion clears all stagger and shade delays immediately', () => {
+  assert.equal(getRevealStaggerDelayMs(3, true), 0);
+  assert.equal(getShadeOverlayDelayMs(130, true), 0);
+});
+
+test('sortIntersectingIndices filters non-intersecting entries and sorts ascending', () => {
+  const ordered = sortIntersectingIndices([
+    { index: 3, isIntersecting: true },
+    { index: 1, isIntersecting: false },
+    { index: 0, isIntersecting: true },
+    { index: 2, isIntersecting: true },
+    { index: -1, isIntersecting: true },
+  ]);
+  assert.deepEqual(ordered, [0, 2, 3]);
 });

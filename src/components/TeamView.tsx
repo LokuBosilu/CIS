@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import {
   BoardMember,
@@ -6,9 +6,10 @@ import {
   TEAM_COMMITTEES,
 } from '../data/chapterContent';
 import {
-  getCardEntranceDelayMs,
-  getGroupHeadingDelayMs,
-  TEAM_HEADER_DELAY_MS,
+  getRevealStaggerDelayMs,
+  getShadeOverlayDelayMs,
+  sortIntersectingIndices,
+  TEAM_OBSERVER_OPTIONS,
 } from '../utils/teamAnimation';
 import { BoardPortraitSvg } from './BoardPortraitSvg';
 import { HeroBrandHeader } from './HeroHeader';
@@ -19,31 +20,93 @@ interface TeamViewProps {
   onBackToOverview: () => void;
 }
 
+function useElementRevealOnce(
+  ref: React.RefObject<HTMLElement | null>,
+  reducedMotion: boolean
+): boolean {
+  const [revealed, setRevealed] = useState(reducedMotion);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setRevealed(true);
+      return;
+    }
+
+    const element = ref.current;
+    if (!element) return;
+
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      setRevealed(true);
+      return;
+    }
+
+    let observer: IntersectionObserver | null = null;
+    const rafId = window.requestAnimationFrame(() => {
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setRevealed(true);
+            observer?.unobserve(entry.target);
+          }
+        }
+      }, TEAM_OBSERVER_OPTIONS);
+
+      observer.observe(element);
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+    };
+  }, [ref, reducedMotion]);
+
+  return reducedMotion || revealed;
+}
+
 interface TeamMemberCardProps {
   member: BoardMember;
+  index: number;
+  isRevealed: boolean;
   entranceDelayMs: number;
   reducedMotion: boolean;
+  cardRef: (el: HTMLDivElement | null) => void;
 }
 
 const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
   member,
+  index,
+  isRevealed,
   entranceDelayMs,
   reducedMotion,
+  cardRef,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const showPhoto = Boolean(member.image) && !imgFailed;
+  const shadeDelayMs = getShadeOverlayDelayMs(entranceDelayMs, reducedMotion);
 
   return (
     <div
+      ref={cardRef}
       data-testid={`team-card-${member.id}`}
-      style={reducedMotion ? undefined : { animationDelay: `${entranceDelayMs}ms` }}
-      className={`${
-        reducedMotion ? '' : 'team-card-enter'
-      } w-full max-w-[340px] sm:max-w-none sm:w-[calc((100%-1.5rem-1px)/2)] lg:w-[calc((100%-4.5rem-1px)/4)]`}
+      data-card-index={index}
+      data-revealed={isRevealed ? 'true' : 'false'}
+      style={
+        reducedMotion
+          ? undefined
+          : { transitionDelay: `${entranceDelayMs}ms` }
+      }
+      className="team-card-reveal w-full max-w-[340px] sm:max-w-none sm:w-[calc((100%-1.5rem-1px)/2)] lg:w-[calc((100%-4.5rem-1px)/4)]"
     >
       <article className="team-card-surface group relative aspect-[3/4] w-full overflow-hidden rounded-[24px] border-[3px] border-white ring-1 ring-[#DCEAF4] bg-[#062742] shadow-[0_16px_38px_-14px_rgba(3,57,94,0.22)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#D7F0FD] hover:ring-2 hover:ring-[#009FE3]/65 hover:shadow-[0_22px_46px_-12px_rgba(2,119,189,0.34)]">
         {/* Full-Bleed Portrait Slot (Photo when provided, clean placeholder surface otherwise) */}
-        <div className="absolute inset-0 h-full w-full bg-[#DCEAF4]">
+        <div
+          style={
+            reducedMotion
+              ? undefined
+              : { transitionDelay: `${entranceDelayMs}ms` }
+          }
+          className="team-card-media-rise absolute inset-0 h-full w-full bg-[#DCEAF4]"
+        >
           {showPhoto ? (
             <img
               src={member.image!}
@@ -63,7 +126,19 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
         {/* Smooth Dark Bottom Scrim for Crisp White Text Contrast */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#02192B]/95 via-[#03395E]/62 via-48% to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[52%] bg-gradient-to-t from-[#02192B]/95 via-[#03395E]/62 via-48% to-transparent"
+        />
+
+        {/* Shaded Come-Up Entrance Veil (eases away softly as the card settles) */}
+        <div
+          aria-hidden="true"
+          data-testid={`team-card-shade-${member.id}`}
+          style={
+            reducedMotion
+              ? undefined
+              : { transitionDelay: `${shadeDelayMs}ms` }
+          }
+          className="team-card-shade-veil pointer-events-none absolute inset-0 z-[5]"
         />
 
         {/* Bottom-Left Overlay: Position Label + Bold White Name */}
@@ -97,7 +172,76 @@ const CommitteeSection: React.FC<CommitteeSectionProps> = ({
   members,
   reducedMotion,
 }) => {
-  const headingDelayMs = getGroupHeadingDelayMs(id, reducedMotion);
+  const headingRef = useRef<HTMLDivElement | null>(null);
+  const headingRevealed = useElementRevealOnce(headingRef, reducedMotion);
+
+  const cardElementsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const revealedSetRef = useRef<Set<number>>(new Set());
+  const [revealedDelays, setRevealedDelays] = useState<Record<number, number>>({});
+
+  useEffect(() => {
+    if (reducedMotion) {
+      const immediate: Record<number, number> = {};
+      members.forEach((_, idx) => {
+        revealedSetRef.current.add(idx);
+        immediate[idx] = 0;
+      });
+      setRevealedDelays(immediate);
+      return;
+    }
+
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      const immediate: Record<number, number> = {};
+      members.forEach((_, idx) => {
+        revealedSetRef.current.add(idx);
+        immediate[idx] = 0;
+      });
+      setRevealedDelays(immediate);
+      return;
+    }
+
+    let observer: IntersectionObserver | null = null;
+    const rafId = window.requestAnimationFrame(() => {
+      observer = new IntersectionObserver((entries) => {
+        const intersecting = sortIntersectingIndices(
+          entries.map((entry) => {
+            const rawIdx = (entry.target as HTMLElement).dataset.cardIndex;
+            const parsedIdx = rawIdx !== undefined ? Number(rawIdx) : -1;
+            return {
+              index: parsedIdx,
+              isIntersecting:
+                entry.isIntersecting && !revealedSetRef.current.has(parsedIdx),
+            };
+          })
+        );
+
+        if (intersecting.length === 0) return;
+
+        const updates: Record<number, number> = {};
+        intersecting.forEach((cardIndex, batchPos) => {
+          revealedSetRef.current.add(cardIndex);
+          updates[cardIndex] = getRevealStaggerDelayMs(batchPos, false);
+          const el = cardElementsRef.current[cardIndex];
+          if (el) {
+            observer?.unobserve(el);
+          }
+        });
+
+        setRevealedDelays((prev) => ({ ...prev, ...updates }));
+      }, TEAM_OBSERVER_OPTIONS);
+
+      cardElementsRef.current.forEach((el, idx) => {
+        if (el && !revealedSetRef.current.has(idx)) {
+          observer?.observe(el);
+        }
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+    };
+  }, [members, reducedMotion]);
 
   return (
     <section
@@ -107,10 +251,9 @@ const CommitteeSection: React.FC<CommitteeSectionProps> = ({
       className="mt-10 sm:mt-14 first:mt-8 sm:first:mt-10"
     >
       <div
-        style={reducedMotion ? undefined : { animationDelay: `${headingDelayMs}ms` }}
-        className={`${
-          reducedMotion ? '' : 'team-reveal'
-        } flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-[#DCEAF4]`}
+        ref={headingRef}
+        data-revealed={headingRevealed ? 'true' : 'false'}
+        className="team-reveal-heading flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-[#DCEAF4]"
       >
         <div className="flex items-center gap-3">
           <span
@@ -136,14 +279,24 @@ const CommitteeSection: React.FC<CommitteeSectionProps> = ({
       </div>
 
       <div className="mt-6 sm:mt-7 flex flex-wrap justify-center gap-5 sm:gap-6">
-        {members.map((member, index) => (
-          <TeamMemberCard
-            key={member.id}
-            member={member}
-            entranceDelayMs={getCardEntranceDelayMs(id, index, reducedMotion)}
-            reducedMotion={reducedMotion}
-          />
-        ))}
+        {members.map((member, index) => {
+          const isRevealed = reducedMotion || revealedDelays[index] !== undefined;
+          const entranceDelayMs = reducedMotion ? 0 : (revealedDelays[index] ?? 0);
+
+          return (
+            <TeamMemberCard
+              key={member.id}
+              member={member}
+              index={index}
+              isRevealed={isRevealed}
+              entranceDelayMs={entranceDelayMs}
+              reducedMotion={reducedMotion}
+              cardRef={(el) => {
+                cardElementsRef.current[index] = el;
+              }}
+            />
+          );
+        })}
       </div>
     </section>
   );
@@ -158,6 +311,16 @@ export const TeamView: React.FC<TeamViewProps> = ({
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
+  const pageHeaderRef = useRef<HTMLDivElement | null>(null);
+  const headerRevealed = useElementRevealOnce(pageHeaderRef, reducedMotion);
+
+  // Snap to top on dedicated Team view entry so below-the-fold cards wait for genuine user scroll
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
+
   useEffect(() => {
     if (!window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -169,20 +332,17 @@ export const TeamView: React.FC<TeamViewProps> = ({
   return (
     <div
       data-testid="dedicated-team-view"
-      className="relative min-h-dvh w-full flex flex-col justify-between"
+      className="team-section-scope relative min-h-dvh w-full flex flex-col justify-between"
     >
       <HeroBrandHeader onResetHero={onBackToOverview} />
 
       <main className="relative z-10 flex-1 w-full px-5 sm:px-8 lg:px-10 pt-6 sm:pt-8 lg:pt-10 pb-14 sm:pb-20">
         <div className="mx-auto max-w-[1280px]">
           <div
+            ref={pageHeaderRef}
             data-testid="team-page-header"
-            style={
-              reducedMotion ? undefined : { animationDelay: `${TEAM_HEADER_DELAY_MS}ms` }
-            }
-            className={`${
-              reducedMotion ? '' : 'team-reveal'
-            } flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#DCEAF4]`}
+            data-revealed={headerRevealed ? 'true' : 'false'}
+            className="team-reveal-heading flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#DCEAF4]"
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0277BD]">
