@@ -11,6 +11,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { SiteFooter } from './components/SiteFooter';
 import { TeamView } from './components/TeamView';
 import { DrawerSectionId, NavSectionId } from './data/chapterContent';
+import { getSafeExternalUrl } from './utils/externalLinks';
 
 const AUTO_PULSE_INTERVAL_MS = 3500;
 const BOOT_FADE_MS = 1850;
@@ -68,6 +69,9 @@ export default function App() {
   const [activeNav, setActiveNav] = useState<NavSectionId>('overview');
   const [showTeamView, setShowTeamView] = useState(false);
   const [activeDrawer, setActiveDrawer] = useState<DrawerSectionId | null>(null);
+  const joinFormUrl = getSafeExternalUrl(
+    (import.meta.env.VITE_JOIN_FORM_URL ?? '').trim()
+  );
 
   // 2-second initial reveal overlay anchored after first paint before inward 3D particle assembly
   useEffect(() => {
@@ -339,13 +343,24 @@ export default function App() {
                       >
                         Explore Flagship Programmes
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveDrawer('join')}
-                        className="px-4 py-2.5 rounded-lg border border-[#DCEAF4] bg-white text-[#03395E] text-xs sm:text-[13px] font-semibold hover:border-[#009FE3] hover:text-[#0277BD] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
-                      >
-                        Join IEEE CIS (@ieeecisiit)
-                      </button>
+                      {joinFormUrl ? (
+                        <a
+                          href={joinFormUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[#DCEAF4] bg-white text-[#03395E] text-xs sm:text-[13px] font-semibold hover:border-[#009FE3] hover:text-[#0277BD] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
+                        >
+                          Join IEEE CIS (@ieeecisiit)
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setActiveDrawer('join')}
+                          className="px-4 py-2.5 rounded-lg border border-[#DCEAF4] bg-white text-[#03395E] text-xs sm:text-[13px] font-semibold hover:border-[#009FE3] hover:text-[#0277BD] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
+                        >
+                          Join IEEE CIS (@ieeecisiit)
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
