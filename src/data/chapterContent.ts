@@ -252,7 +252,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
   },
   {
     id: 'modelx',
-    title: 'ModelX & Model X 2.0',
+    title: 'Model X',
     edition: 'Inter-University Hackathon',
     shortDescription:
       'Inter-university AI/ML hackathon ("Build. Train. Deploy.") backed by structured preparation sessions and ML Academy hands-on workshops.',
