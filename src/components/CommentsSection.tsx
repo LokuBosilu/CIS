@@ -48,7 +48,7 @@ export const CommentsSection: React.FC = () => {
     <section
       id="comments"
       aria-labelledby="comments-heading"
-      className="relative z-10 w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 border-t border-[#DCEAF4]"
+      className="relative z-10 w-full px-5 sm:px-8 lg:px-10 pt-8 md:pt-24 pb-16 sm:pb-24 border-t border-[#DCEAF4]"
     >
       <div className="mx-auto max-w-[1440px]">
         {/* Section Heading */}

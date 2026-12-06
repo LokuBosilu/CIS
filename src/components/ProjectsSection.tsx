@@ -49,7 +49,7 @@ export const ProjectsSection: React.FC = () => {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative z-10 w-full scroll-mt-20 sm:scroll-mt-24 px-5 sm:px-8 lg:px-10 py-16 sm:py-24 border-t border-[#DCEAF4]"
+      className="relative z-10 w-full scroll-mt-20 sm:scroll-mt-24 px-5 sm:px-8 lg:px-10 pt-16 sm:pt-24 pb-8 md:pb-24 border-t border-[#DCEAF4]"
     >
       <div className="mx-auto max-w-[1440px]">
         {/* Section Heading */}
