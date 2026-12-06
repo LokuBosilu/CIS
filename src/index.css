@@ -7,7 +7,13 @@
 }
 
 @layer base {
+  :root,
   html {
+    color-scheme: light only;
+    --surface-bg: #f6fafd;
+    --surface-card: #ffffff;
+    --surface-border: #dceaf4;
+    --text-foreground: #03253e;
     scroll-behavior: smooth;
   }
 
@@ -15,7 +21,18 @@
   body {
     background-color: #f6fafd;
     color: #03253e;
+    border-color: #dceaf4;
     font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    color-scheme: light only;
   }
 }
 

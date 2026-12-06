@@ -146,13 +146,13 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#BAE6FD]">
-                    Student Branch Email
+                    CIS email
                   </p>
                   <a
-                    href={`mailto:${CONTACT_DETAILS.branchEmail}`}
+                    href="mailto:ieeecis@iit.ac.lk"
                     className="mt-0.5 block text-sm font-semibold text-white hover:text-[#7DD3FC] transition-colors truncate"
                   >
-                    {CONTACT_DETAILS.branchEmail}
+                    ieeecis@iit.ac.lk
                   </a>
                 </div>
               </div>
