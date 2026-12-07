@@ -65,9 +65,6 @@ export const ProjectsSection: React.FC = () => {
               Projects
             </h2>
           </div>
-          <span className="hidden sm:inline font-mono text-xs text-[#4A6B85] whitespace-nowrap shrink-0">
-            Workshops · Visits · Tournaments · Hackathons
-          </span>
         </div>
 
         {/* Centered Responsive Project Cards (1/2/3 columns with centered trailing rows) */}

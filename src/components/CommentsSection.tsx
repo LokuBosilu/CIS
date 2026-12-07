@@ -64,9 +64,6 @@ export const CommentsSection: React.FC = () => {
               Comments
             </h2>
           </div>
-          <span className="hidden sm:inline font-mono text-xs text-[#4A6B85] whitespace-nowrap shrink-0">
-            Student & Alumni Notes
-          </span>
         </div>
 
         {/* Wireframe 2-Column Layout: Form on Left, Moving Left-to-Right Stream on Right */}

@@ -29,9 +29,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenTeam }) => {
               About
             </h2>
           </div>
-          <span className="hidden sm:inline font-mono text-xs text-[#4A6B85] whitespace-nowrap shrink-0">
-            IIT Student Branch · Colombo
-          </span>
         </div>
 
         {/* Wireframe 2-Column Split */}

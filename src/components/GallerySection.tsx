@@ -33,9 +33,6 @@ export const GallerySection: React.FC = () => {
             Moments
           </h2>
         </div>
-        <span className="text-xs text-[#4A6B85] whitespace-nowrap shrink-0">
-          PRESTIGE · ConnectX · BotWars · ModelX
-        </span>
       </div>
 
       {/* Continuous Right-to-Left Marquee Track (pauses on hover, respects prefers-reduced-motion) */}

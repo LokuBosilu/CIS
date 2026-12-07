@@ -159,7 +159,6 @@ interface CommitteeSectionProps {
   id: 'exco' | 'standing-committee';
   eyebrow: string;
   title: string;
-  countLabel: string;
   members: BoardMember[];
   reducedMotion: boolean;
 }
@@ -168,7 +167,6 @@ const CommitteeSection: React.FC<CommitteeSectionProps> = ({
   id,
   eyebrow,
   title,
-  countLabel,
   members,
   reducedMotion,
 }) => {
@@ -273,9 +271,6 @@ const CommitteeSection: React.FC<CommitteeSectionProps> = ({
           </div>
         </div>
 
-        <span className="font-mono text-xs font-medium text-[#0277BD] bg-[#EBF4FA] border border-[#DCEAF4] rounded-full px-3 py-1">
-          {countLabel}
-        </span>
       </div>
 
       <div className="mt-6 sm:mt-7 flex flex-wrap justify-center gap-5 sm:gap-6">
@@ -368,7 +363,6 @@ export const TeamView: React.FC<TeamViewProps> = ({
             id="exco"
             eyebrow="ExCo · Core Officers"
             title="Executive Committee"
-            countLabel={`${TEAM_COMMITTEES.exco.length} Members`}
             members={TEAM_COMMITTEES.exco}
             reducedMotion={reducedMotion}
           />
@@ -378,7 +372,6 @@ export const TeamView: React.FC<TeamViewProps> = ({
             id="standing-committee"
             eyebrow="Committee Leads"
             title="Standing Committee"
-            countLabel={`${TEAM_COMMITTEES.standingCommittee.length} Members`}
             members={TEAM_COMMITTEES.standingCommittee}
             reducedMotion={reducedMotion}
           />
