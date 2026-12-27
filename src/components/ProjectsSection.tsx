@@ -87,6 +87,8 @@ export const ProjectsSection: React.FC = () => {
                       src={project.image}
                       alt={project.imageAlt}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       onError={() =>
                         setFailedImages((prev) => ({
                           ...prev,

@@ -32,6 +32,8 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
               src="/assets/aistudio/CIS_LOGO_COLORED__1_-removebg-preview_40375b8d.png"
               alt="IEEE CIS Student Branch Chapter at IIT"
               referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               className="h-16 sm:h-20 lg:h-24 w-auto max-w-[260px] sm:max-w-[340px] lg:max-w-[380px] object-contain"
             />
           </a>

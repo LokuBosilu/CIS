@@ -60,6 +60,8 @@ export const GallerySection: React.FC = () => {
                       src={item.image}
                       alt={item.imageAlt}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [item.id]: true }))
                       }

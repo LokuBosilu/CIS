@@ -337,6 +337,8 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       name: 'Sulakna Paulus',
       image: '/assets/aistudio/Sulakna_3a8912b9.jpeg',
       email: 'jayani.20250666@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/sulakna-paulus?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 0,
     },
     {
@@ -345,6 +347,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'VICE CHAIR PERSON',
       name: 'Nethuka Gamaarachchige',
       image: '/assets/aistudio/Nethuka_905bae7c.jpeg',
+      email: 'nethuka.20250148@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/nethuka-gamaarachchige-4543a2269?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 1,
     },
     {
@@ -353,6 +358,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'SECRETARY',
       name: 'Lishanthini Sivakumar',
       image: '/assets/aistudio/Lishanthini_61e22d8d.jpeg',
+      email: 'lishanthini.20241828@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/lishanthinisivakumar?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 2,
     },
     {
@@ -361,6 +369,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'TREASURER',
       name: 'Sivananthi Anbalagan',
       image: '/assets/aistudio/Sivananthi_a3fe9169.jpeg',
+      email: 'sivanthi.20241618@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/sivananthi-anbalagan?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 4,
     },
     {
@@ -369,6 +380,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'WEB MASTER',
       name: 'Bosilu Jayasuriya',
       image: '/assets/aistudio/Bosilu_532e4c5a.jpeg',
+      email: 'bosilu.20250204@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/bosilu-n-jayasuriya?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 3,
     },
   ],
@@ -379,6 +393,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'DELEGATE HANDLING LEAD',
       name: 'Ragavika Jeganathan',
       image: '/assets/aistudio/Ragavika_1214f38f.jpeg',
+      email: 'ragavika.20251204@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/ragavika-jeganathan-nov1011sha?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 0,
     },
     {
@@ -387,6 +404,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'DELEGATE HANDLING LEAD',
       name: 'Krishanika Kathiresan',
       image: '/assets/aistudio/Krishanika_a3cb53c4.jpeg',
+      email: 'krishanika.20240633@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/krishanika-kathiresan-a87699388?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 2,
     },
     {
@@ -395,6 +415,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'INDUSTRY OUTREACH LEAD',
       name: 'Vashika Maheswaran',
       image: '/assets/aistudio/Vashika_e550dc4e.jpeg',
+      email: 'maheswaran.20250953@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/vashika-maheswaran-?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 4,
     },
     {
@@ -403,6 +426,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'INDUSTRY OUTREACH LEAD',
       name: 'Nathania Sofalas',
       image: '/assets/aistudio/Nathania_67fb4602.jpeg',
+      email: 'nathania.20250176@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/nathania-sofalas-49b367368?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 0,
     },
     {
@@ -411,6 +437,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'PROGRAMME LEAD',
       name: 'Anajan Arulrasa',
       image: '/assets/aistudio/Anajan_e8ef6f9f.jpeg',
+      email: 'anajan.20250314@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/anajan-arulrasa-3a3ba4365?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 5,
     },
     {
@@ -419,6 +448,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'LOGISTICS LEAD',
       name: 'Omar Thameem',
       image: '/assets/aistudio/Omar_c023ba46.jpeg',
+      email: 'omar.20250386@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/omar-thameem?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 1,
     },
     {
@@ -427,6 +459,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'MEMBERSHIP DEVELOPMENT LEAD',
       name: 'Lakna Dasuni',
       image: '/assets/aistudio/Lakna_c1ebc8fb.jpg',
+      email: 'lakna.20241023@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/lakna-dasuni-7a4751394?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 2,
     },
     {
@@ -435,6 +470,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'DESIGN LEAD',
       name: 'Geemeth Suraweera',
       image: '/assets/aistudio/Geemeth_8b29c27e.jpeg',
+      email: 'geemeth.20250325@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/geemeth-suraweera-b8391538b?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 3,
     },
     {
@@ -443,6 +481,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'PUBLIC VISIBILITY LEAD',
       name: 'Karthiganesan Sakthitharan',
       image: '/assets/aistudio/Karthiganesan_bee68d52.jpeg',
+      email: 'karthiganesan.20241020@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/karthiganesan22?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 5,
     },
     {
@@ -451,6 +492,9 @@ export const TEAM_COMMITTEES: Record<TeamGroupId, BoardMember[]> = {
       position: 'SECRETARIAL LEAD',
       name: 'Dhineli Siriwardhana',
       image: '/assets/aistudio/Dhineli_0085c6d6.jpeg',
+      email: 'dhineli.20250588@iit.ac.lk',
+      linkedin:
+        'https://www.linkedin.com/in/dhineli-siriwardhana-a7a05629a?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       variant: 4,
     },
   ],

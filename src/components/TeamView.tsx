@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Linkedin, Mail } from 'lucide-react';
 import {
   BoardMember,
   NavSectionId,
   TEAM_COMMITTEES,
 } from '../data/chapterContent';
+import { getSafeExternalUrl } from '../utils/externalLinks';
 import {
   getRevealStaggerDelayMs,
   getShadeOverlayDelayMs,
@@ -83,6 +84,8 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
   const [imgFailed, setImgFailed] = useState(false);
   const showPhoto = Boolean(member.image) && !imgFailed;
   const shadeDelayMs = getShadeOverlayDelayMs(entranceDelayMs, reducedMotion);
+  const email = (member.email ?? '').trim();
+  const safeLinkedinUrl = getSafeExternalUrl(member.linkedin);
 
   return (
     <div
@@ -113,6 +116,7 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
               alt={`${member.name} — ${member.position}`}
               referrerPolicy="no-referrer"
               loading="lazy"
+              decoding="async"
               onError={() => setImgFailed(true)}
               className="team-card-media h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
@@ -140,6 +144,34 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
           }
           className="team-card-shade-veil pointer-events-none absolute inset-0 z-[5]"
         />
+
+        {/* Top-Right Overlay: Icon-Only Email & LinkedIn Actions */}
+        {(email || safeLinkedinUrl) && (
+          <div className="absolute top-3.5 right-3.5 z-10 flex flex-col items-center gap-1.5">
+            {email && (
+              <a
+                href={`mailto:${email}`}
+                aria-label={`Email ${member.name}`}
+                title={email}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCEAF4] bg-white/88 text-[#03395E] shadow-xs backdrop-blur-sm transition-colors hover:border-[#0277BD] hover:bg-[#0277BD] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
+              >
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            )}
+            {safeLinkedinUrl && (
+              <a
+                href={safeLinkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${member.name} on LinkedIn`}
+                title="LinkedIn"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCEAF4] bg-white/88 text-[#03395E] shadow-xs backdrop-blur-sm transition-colors hover:border-[#0277BD] hover:bg-[#0277BD] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#009FE3]"
+              >
+                <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )}
 
         {/* Bottom-Left Overlay: Position Label + Bold White Name */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-5">

@@ -41,6 +41,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenTeam }) => {
                   src={ABOUT_CHAPTER_DATA.image}
                   alt={ABOUT_CHAPTER_DATA.imageAlt}
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   onError={() => setImgFailed(true)}
                   className="w-full h-full object-cover object-center"
                 />
